@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hurix Digital — Redesign UX Test</title>
+<link rel="stylesheet" href="designs/tokens.css">
+<style>
+  body { background: var(--paper); min-height:100vh; display:flex; align-items:center; justify-content:center; padding: 40px 20px; }
+  .wrap { max-width: 480px; width:100%; }
+  .eyebrow { display:block; margin-bottom: var(--s3); }
+  h1 { margin-bottom: var(--s2); }
+  p.lead { margin-bottom: var(--s8); }
+  .links { display:flex; flex-direction:column; gap: var(--s3); }
+  a.card {
+    display:flex; align-items:center; justify-content:space-between;
+    background: var(--surface); border:1.5px solid var(--line-2); border-radius: var(--r-md);
+    padding: var(--s4) var(--s5); text-decoration:none; color: var(--ink); font-weight:500;
+    transition: border-color .15s ease;
+  }
+  a.card:hover { border-color: var(--blue); }
+  a.card .n { color: var(--mist); font-weight:600; margin-right: var(--s3); }
+  a.card .arr { color: var(--blue); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">Hurix Digital · UX Design Test</span>
+    <h1>Redesign — screens &amp; deliverables</h1>
+    <p class="lead">Mobile hi-fi screens, user flow, and the full deck for the hurix.com redesign.</p>
+    <div class="links">
+      <a class="card" href="designs/01-home.html"><span><span class="n">01</span>Home (AI layer)</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="designs/02-nav.html"><span><span class="n">02</span>Nav &amp; mega menu</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="designs/03-solution.html"><span><span class="n">03</span>Solution page</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="designs/04-leadgen.html"><span><span class="n">04</span>Lead gen</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="designs/flow.html"><span><span class="n">05</span>User flow</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="designs/deck.html"><span><span class="n">06</span>Full deck</span><span class="arr">&rarr;</span></a>
+      <a class="card" href="pdf/Hurix_Redesign_UX_Test_Anurag.pdf"><span><span class="n">PDF</span>Submission deck</span><span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+</body>
+</html>

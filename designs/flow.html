@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hurix redesign — user flow</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.screen.flow { width:1560px; height:1150px; background:var(--paper); padding:0; overflow:hidden; }
+.canvas { position:absolute; inset:0; }
+
+.f-title { position:absolute; left:48px; top:40px; }
+.f-title .k { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); margin-bottom:10px; }
+.f-title h1 { font-size:27px; color:var(--ink); letter-spacing:-0.02em; }
+.f-title p { font-size:12.5px; margin-top:7px; color:var(--slate); max-width:640px; }
+.f-logo { position:absolute; right:48px; top:44px; height:38px; }
+
+.stage { position:absolute; top:134px; bottom:190px; border-radius:16px; background:rgba(255,255,255,.55); border:1px solid var(--line); }
+.stage .st { position:absolute; top:-13px; left:18px; display:flex; align-items:center; gap:8px; background:var(--ink); color:#fff; border-radius:8px; padding:5px 12px; font-size:11.5px; font-weight:600; letter-spacing:.03em; }
+.stage .st i { font-style:normal; font-weight:600; color:#7FC4E8; font-size:10px; }
+
+.node { position:absolute; background:var(--surface); border-radius:12px; box-shadow:var(--sh-2); padding:13px 15px; width:216px; }
+.node .top { height:3px; border-radius:2px; margin:-13px -15px 11px; background:var(--blue); }
+.node b { display:block; font-size:13px; font-weight:600; letter-spacing:-0.01em; color:var(--ink); line-height:1.35; }
+.node span { display:block; font-size:11px; color:var(--slate); line-height:1.5; margin-top:5px; }
+.node .tag { display:inline-block; margin-top:9px; font-size:9.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; border-radius:5px; padding:2.5px 7px; background:var(--blue-tint); color:var(--blue); }
+.node.dark { background:linear-gradient(160deg,var(--navy),var(--navy-2)); }
+.node.dark .top { background:#7FC4E8; }
+.node.dark b { color:#fff; }
+.node.dark span { color:#B7CADA; }
+.node.dark .tag { background:rgba(255,255,255,.12); color:#7FC4E8; }
+.node .tag.ev { background:var(--tint); color:var(--slate); }
+
+.entry { position:absolute; width:190px; background:transparent; border:1.5px dashed #B7C6D2; border-radius:12px; padding:11px 13px; }
+.entry b { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--ink); }
+.entry .p-dot { width:8px; height:8px; border-radius:50%; flex:none; background:var(--navy); }
+.entry.e2 .p-dot { background:var(--blue); }
+.entry.e3 .p-dot { background:var(--mist); }
+.entry span { display:block; font-size:10.5px; color:var(--slate); margin-top:5px; line-height:1.45; }
+
+.decide { position:absolute; width:132px; height:132px; }
+.decide .d-sh { position:absolute; inset:12px; transform:rotate(45deg); background:var(--surface); border:1.5px solid var(--blue); border-radius:14px; box-shadow:var(--sh-1); }
+.decide .d-lb { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; font-size:10.5px; font-weight:600; color:var(--navy); line-height:1.35; padding:34px 22px; }
+
+.elabel { position:absolute; font-size:9.5px; font-weight:600; color:var(--slate); background:var(--paper); border:1px solid var(--line-2); border-radius:6px; padding:2.5px 8px; white-space:nowrap; z-index:3; }
+.elabel.yes { color:#1FA97F; border-color:#BFE6D8; background:#EEFAF5; }
+.elabel.no { color:var(--slate); border-color:var(--line-2); background:var(--tint); }
+
+.ladder { position:absolute; left:48px; right:48px; bottom:34px; height:120px; background:var(--surface); border-radius:16px; box-shadow:var(--sh-1); padding:16px 22px; }
+.ladder .l-k { font-size:10px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--mist); }
+.ladder .rungs { display:flex; gap:14px; margin-top:12px; }
+.rung { flex:1; border:1px solid var(--line-2); border-radius:11px; padding:12px 15px; display:flex; align-items:center; gap:12px; }
+.rung .r-n { font-size:12px; font-weight:600; color:var(--mist); font-variant-numeric:tabular-nums; }
+.rung b { font-size:12px; font-weight:600; color:var(--ink); display:block; }
+.rung span { font-size:10.5px; color:var(--slate); display:block; margin-top:1px; }
+.rung.r3 { border-color:var(--blue); background:var(--blue-tint); }
+.rung .r-arrow { margin-left:auto; color:var(--mist); flex:none; }
+
+svg.wires { position:absolute; inset:0; z-index:2; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="screen flow" id="userflow">
+<div class="canvas">
+
+  <div class="f-title">
+    <div class="k">User flow, first-time visitor</div>
+    <h1>Discover, explore, build trust, convert</h1>
+    <p>Three personas, two routing modes (guided and self-serve), one graded conversion ladder. Every path ends in value, never a dead end.</p>
+  </div>
+  <img class="f-logo" src="../assets/hurix-logo-25.png" alt="hurix digital">
+
+  <div class="stage" style="left:280px; width:300px;"><span class="st"><i>01</i> Discover</span></div>
+  <div class="stage" style="left:600px; width:300px;"><span class="st"><i>02</i> Explore</span></div>
+  <div class="stage" style="left:920px; width:290px;"><span class="st"><i>03</i> Build trust</span></div>
+  <div class="stage" style="left:1230px; width:282px;"><span class="st"><i>04</i> Convert</span></div>
+
+  <div class="entry" style="left:52px; top:200px;"><b><span class="p-dot"></span>CLO / L&amp;D leader</b><span>Searches “corporate training vendor”, lands on the homepage</span></div>
+  <div class="entry e2" style="left:52px; top:330px;"><b><span class="p-dot"></span>IT / CTO</b><span>Peer referral or analyst list, lands on the homepage</span></div>
+  <div class="entry e3" style="left:52px; top:460px;"><b><span class="p-dot"></span>Content manager</b><span>Searches “convert PDFs to WCAG”, lands deep on a solution page</span></div>
+
+  <div class="node" style="left:320px; top:190px;"><div class="top"></div><b>Homepage, value prop in viewport 1</b><span>A 12-word statement of what Hurix does, proof line, client logos.</span><span class="tag">Screen, home</span></div>
+  <div class="node" style="left:320px; top:505px;"><div class="top"></div><b>Guided search, “What are you here to solve?”</b><span>Zero-typing chips (role, goal) or free text return a routed suggestion in under a second.</span><span class="tag">Conversational layer</span></div>
+  <div class="decide" style="left:355px; top:320px;"><span class="d-sh"></span><span class="d-lb">Knows what they need?</span></div>
+
+  <div class="node" style="left:640px; top:190px;"><div class="top"></div><b>Nav, 5 goal doors</b><span>Solutions (4 clusters), products, industries, resources, about. Role shortcuts and search.</span><span class="tag">Screen, menu</span></div>
+  <div class="node" style="left:640px; top:420px;"><div class="top"></div><b>Solution page, workforce learning</b><span>Outcome headline, services, how we work, proof, graded CTAs. Two taps from landing.</span><span class="tag">Screen, solution</span></div>
+  <div class="node" style="left:640px; top:650px;"><div class="top"></div><b>Product page, Dictera</b><span>Cross-sell for teams that would rather run it in-house.</span><span class="tag">Screen, product</span></div>
+
+  <div class="node" style="left:955px; top:210px;"><div class="top"></div><b>Case study, 45.2% lower turnover</b><span>A quantified result and client context, linked from every claim.</span><span class="tag ev">Evidence, learn</span></div>
+  <div class="node" style="left:955px; top:420px;"><div class="top"></div><b>L&amp;D maturity calculator</b><span>A three-minute self-assessment returns a benchmark score and emailed report.</span><span class="tag ev">Evaluate, lead capture</span></div>
+  <div class="decide" style="left:990px; top:590px;"><span class="d-sh"></span><span class="d-lb">Ready to talk?</span></div>
+
+  <div class="node dark" style="left:1262px; top:250px;"><div class="top"></div><b>Demo sheet, 3 steps of 3 fields</b><span>Need, team, email, plus a slot pick. Progress bar, trust microcopy, opens from any page.</span><span class="tag">Screen, bottom sheet</span></div>
+  <div class="node dark" style="left:1262px; top:460px;"><div class="top"></div><b>Confirmation, peak-end</b><span>Named architect, calendar invite, prep note, and two “while you wait” resources.</span><span class="tag">Screen, success</span></div>
+  <div class="node" style="left:1262px; top:660px;"><div class="top"></div><b>Nurture, case-study pack</b><span>Not ready: an emailed pack and calculator result keep the loop open.</span><span class="tag ev">Soft conversion</span></div>
+
+  <svg class="wires" width="1560" height="1150" viewBox="0 0 1560 1150" fill="none">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55636E"/></marker>
+      <marker id="arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A9CD8"/></marker>
+    </defs>
+    <path d="M242 232 C 280 232, 285 240, 318 245" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M242 362 C 280 362, 280 290, 318 262" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M242 498 C 340 486, 530 464, 632 462" stroke="#55636E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <path d="M429 268 L 424 322" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M484 380 C 560 370, 570 280, 636 240" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M424 450 L 424 501" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M542 565 C 600 560, 600 505, 636 490" stroke="#1A9CD8" stroke-width="2" marker-end="url(#arrb)"/>
+    <path d="M748 290 L 748 416" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M748 528 L 748 646" stroke="#55636E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <path d="M862 448 C 920 420, 910 300, 951 268" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M862 490 L 951 480" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M975 322 C 928 410, 928 560, 996 650" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M1056 528 L 1056 588" stroke="#55636E" stroke-width="1.6" marker-end="url(#arr)"/>
+    <path d="M1120 640 C 1200 610, 1200 380, 1258 320" stroke="#1A9CD8" stroke-width="2" marker-end="url(#arrb)"/>
+    <path d="M1120 680 C 1180 690, 1200 700, 1258 706" stroke="#55636E" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <path d="M1372 348 L 1372 456" stroke="#1A9CD8" stroke-width="2" marker-end="url(#arrb)"/>
+  </svg>
+
+  <span class="elabel yes" style="left:500px; top:342px;">yes, self-serve</span>
+  <span class="elabel no" style="left:300px; top:468px;">no or unsure</span>
+  <span class="elabel" style="left:252px; top:448px;">deep link, SEO</span>
+  <span class="elabel" style="left:548px; top:530px;">routed in &lt;1s</span>
+  <span class="elabel" style="left:800px; top:385px;">evidence beside every claim</span>
+  <span class="elabel yes" style="left:1128px; top:610px;">yes, 1 tap, any page</span>
+  <span class="elabel no" style="left:1130px; top:692px;">not yet</span>
+
+  <div class="ladder">
+    <div class="l-k">Conversion ladder, every page offers all three rungs, matched to intent</div>
+    <div class="rungs">
+      <div class="rung"><span class="r-n num">01</span><span><b>Learn, low intent</b><span>case studies, guides, blog</span></span><span class="r-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
+      <div class="rung"><span class="r-n num">02</span><span><b>Evaluate, mid intent</b><span>11 calculators, free accessibility audit</span></span><span class="r-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></div>
+      <div class="rung r3"><span class="r-n num">03</span><span><b>Talk, high intent</b><span>30-min demo, slot pick, named architect</span></span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hurix redesign — workforce learning (mobile) v2</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.crumb { display:flex; align-items:center; gap:7px; padding:8px 20px 0; font-size:var(--fs-micro); color:var(--mist); font-weight:500; }
+.crumb b { color:var(--slate); font-weight:600; }
+
+.s-hero { padding:16px 20px 26px; }
+.s-hero .eyebrow { color:var(--blue); margin-bottom:12px; display:block; }
+.s-hero h1 { font-size:28px; margin-bottom:12px; }
+.s-hero p.lead { max-width:330px; }
+.proof-chip {
+  display:inline-flex; align-items:center; gap:10px; margin-top:18px;
+  background:var(--surface); border:1.5px solid var(--line-2); border-radius:var(--r-pill);
+  padding:8px 15px 8px 9px; font-size:var(--fs-small); color:var(--slate);
+}
+.proof-chip .pc-num { background:var(--ink); color:#fff; border-radius:var(--r-pill); font-weight:600; font-size:12.5px; padding:5px 11px; letter-spacing:-0.01em; }
+.proof-chip b { color:var(--ink); font-weight:600; }
+.s-hero .btn-primary { margin-top:20px; }
+.s-hero .btn-ghost { margin-top:10px; }
+
+/* services as a clean divided list */
+.svc { }
+.svc .svc-row { display:flex; gap:15px; padding:18px 2px; border-top:1px solid var(--line); }
+.svc .svc-row:first-child { border-top:none; }
+.svc .ic { width:40px; height:40px; flex:none; border-radius:var(--r-sm); background:var(--tint); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.svc .tx b { display:block; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.svc .tx span { display:block; font-size:var(--fs-small); color:var(--slate); line-height:1.5; margin-top:4px; }
+
+/* how we work */
+.steps { position:relative; }
+.step { display:flex; gap:15px; padding:16px 0; position:relative; }
+.step .n { width:34px; height:34px; border-radius:var(--r-sm); flex:none; z-index:1; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px; background:var(--blue-tint); color:var(--navy); font-variant-numeric:tabular-nums; }
+.step:not(:last-child)::before { content:''; position:absolute; left:16.5px; top:50px; bottom:-16px; width:1.5px; background:var(--line-2); }
+.step .tx b { display:block; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.step .tx span.d { display:block; font-size:var(--fs-small); color:var(--slate); line-height:1.55; margin-top:4px; }
+.step .tx .dur { display:inline-block; margin-top:7px; font-size:var(--fs-micro); font-weight:500; color:var(--mist); }
+
+/* case study (dark moment) */
+.case { position:relative; background:linear-gradient(165deg, var(--navy), var(--navy-2)); color:#fff; padding:26px 20px; overflow:hidden; }
+.case .cs-cap { font-size:var(--fs-micro); font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:#7FC4E8; position:relative; z-index:1; }
+.case .cs-num { font-size:56px; font-weight:600; letter-spacing:-0.04em; line-height:.95; color:#fff; margin-top:14px; font-variant-numeric:tabular-nums; position:relative; z-index:1; }
+.case .cs-num small { font-size:26px; }
+.case .cs-what { font-size:15px; line-height:1.5; color:#D5E4F0; margin-top:12px; max-width:290px; position:relative; z-index:1; }
+.case .cs-ctx { font-size:var(--fs-micro); color:#7E97AC; margin-top:12px; position:relative; z-index:1; }
+.case .cs-quote { border-left:2px solid #7FC4E8; padding:3px 0 3px 13px; margin-top:18px; font-size:13.5px; line-height:1.6; color:#C4D6E4; font-style:italic; position:relative; z-index:1; }
+.case .btn { margin-top:20px; position:relative; z-index:1; }
+
+/* cross-sell */
+.xsell { margin:0 20px; background:var(--surface); border:1.5px solid var(--line-2); border-radius:var(--r-md); padding:16px; display:flex; align-items:center; gap:14px; text-decoration:none; }
+.xsell .tx { flex:1; }
+.xsell .tx b { font-size:14px; font-weight:600; color:var(--ink); display:block; }
+.xsell .tx span { font-size:var(--fs-small); color:var(--slate); display:block; margin-top:2px; line-height:1.45; }
+.xsell .arr { color:var(--mist); flex:none; }
+
+/* lead magnet */
+.magnet { margin:0 20px; background:var(--tint); border-radius:var(--r-lg); padding:22px 18px; }
+.magnet h3 { color:var(--navy); font-size:17px; }
+.magnet p { margin-top:6px; font-size:var(--fs-small); }
+.magnet .btn { margin-top:15px; background:var(--surface); box-shadow:var(--sh-1); }
+
+/* sticky CTA */
+.sticky-bar { position:sticky; bottom:0; z-index:var(--z-sticky); background:rgba(250,252,253,.92); backdrop-filter:blur(10px); border-top:1px solid var(--line); padding:12px 20px; display:flex; gap:10px; }
+.sticky-bar .btn { flex:1; padding:14px 10px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="screen" id="solution">
+
+  <div class="statusbar">
+    <span class="num">9:41</span>
+    <span class="icons sb-ico">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 9.2a1.4 1.4 0 1 0 0 1.8 1.4 1.4 0 0 0 0-1.8zM7.5 6c1.5 0 2.9.6 3.9 1.6l-1.3 1.3a3.7 3.7 0 0 0-5.2 0L3.6 7.6A5.5 5.5 0 0 1 7.5 6zM7.5 2.5c2.5 0 4.8 1 6.5 2.7l-1.3 1.3A7.3 7.3 0 0 0 7.5 4.3c-2 0-3.8.8-5.2 2.2L1 5.2A9.2 9.2 0 0 1 7.5 2.5z"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>
+    </span>
+  </div>
+
+  <header class="hd">
+    <button class="icon-btn" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <img class="logo" src="../assets/hurix-logo-25.png" alt="hurix digital" style="height:28px;">
+    <button class="icon-btn solid" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg></button>
+  </header>
+
+  <div class="crumb">Solutions <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg> <b>Train and upskill people</b></div>
+
+  <section class="s-hero">
+    <span class="eyebrow">Workforce learning</span>
+    <h1>Training your people finish. Results your CFO can see.</h1>
+    <p class="lead">Custom courses, 40+ languages, and simulations built around your roles, your tools, and the numbers you already report.</p>
+    <span class="proof-chip"><span class="pc-num num">45.2%</span> lower turnover, a <b>real client result</b></span>
+    <button class="btn btn-primary">Talk through your use case</button>
+    <button class="btn btn-ghost">Get the case-study pack</button>
+  </section>
+
+  <section class="sect-tight">
+    <h2>Five services, one team</h2>
+    <div class="svc" style="margin-top:8px;">
+      <div class="svc-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <span class="tx"><b>Custom learning content</b><span>Role based courses from your experts' heads to your LMS. Not off-the-shelf libraries.</span></span>
+      </div>
+      <div class="svc-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+        <span class="tx"><b>Translation and localization</b><span>One source course, 40+ languages, reviewed by in-country specialists.</span></span>
+      </div>
+      <div class="svc-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M12 20L9.5 9M12 20l2.5-11"/></svg></span>
+        <span class="tx"><b>Simulated learning</b><span>Practice environments for high-risk work. Train by doing, before it counts.</span></span>
+      </div>
+      <div class="svc-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+        <span class="tx"><b>Learning consulting</b><span>Strategy, curriculum audits, and measurement plans before anything gets built.</span></span>
+      </div>
+      <div class="svc-row">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M8 12h8"/></svg></span>
+        <span class="tx"><b>Content conversion</b><span>Legacy Flash, PDFs, and slide decks rebuilt as responsive, trackable modules.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect-tight">
+    <h2>Pilot first, then scale</h2>
+    <div class="steps" style="margin-top:10px;">
+      <div class="step">
+        <span class="n num">1</span>
+        <span class="tx"><b>Audit and plan</b><span class="d">We map roles, skill gaps, and the metrics you already report to leadership.</span><span class="dur num">Weeks 1 to 2</span></span>
+      </div>
+      <div class="step">
+        <span class="n num">2</span>
+        <span class="tx"><b>Pilot on your content</b><span class="d">One course, one team. You judge the result before committing to scale.</span><span class="dur num">Weeks 3 to 6</span></span>
+      </div>
+      <div class="step">
+        <span class="n num">3</span>
+        <span class="tx"><b>Scale and measure</b><span class="d">Full rollout with dashboards tied to completion, competence, and retention.</span><span class="dur">Ongoing</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:8px 0 26px;">
+    <div class="case grain">
+      <div class="cs-cap">Case study</div>
+      <div class="cs-num num">45.2<small>%</small></div>
+      <div class="cs-what">reduction in staff turnover after a role based training program.</div>
+      <div class="cs-ctx num">Recreational medicine company, 12 month engagement</div>
+      <div class="cs-quote">Productivity went up, attrition went down, and for the first time we could show the board why.</div>
+      <button class="btn btn-on-navy">Read the full case study</button>
+    </div>
+  </section>
+
+  <section style="padding:0 0 26px;">
+    <a class="xsell">
+      <span class="tx"><b>Prefer a product? Meet Dictera.</b><span>AI assisted assessment authoring your team runs in-house.</span></span>
+      <span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+  </section>
+
+  <section style="padding:0 0 34px;">
+    <div class="magnet">
+      <h3>Not ready to talk? Benchmark first.</h3>
+      <p>The L&amp;D maturity index takes three minutes and shows where you stand against 400+ teams.</p>
+      <button class="btn btn-ghost">Get my maturity score</button>
+    </div>
+  </section>
+
+  <div class="sticky-bar">
+    <button class="btn btn-primary">Book a demo</button>
+    <button class="btn btn-ghost">Ask a question</button>
+  </div>
+
+  <div class="home-ind"><i></i></div>
+</div>
+</body>
+</html>

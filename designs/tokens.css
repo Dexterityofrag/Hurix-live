@@ -1,0 +1,158 @@
+/* ============================================================
+   Hurix Digital — redesign system v2
+   ONE type family: Poppins (400/500/600/700 + italic), self-hosted.
+   ONE accent: brand blue #1A9CD8. Navy for deliberate dark moments.
+   Neutrals: a single cool-grey family. No secondary font, no rainbow.
+   ============================================================ */
+
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-400.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:block; }
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-500.woff2') format('woff2'); font-weight:500; font-style:normal; font-display:block; }
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-600.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:block; }
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-700.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:block; }
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-i400.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:block; }
+@font-face { font-family:'Poppins'; src:url('../assets/fonts/poppins-i600.woff2') format('woff2'); font-weight:600; font-style:italic; font-display:block; }
+
+:root {
+  --font: 'Poppins', system-ui, sans-serif;
+
+  /* accent — the ONLY accent on the page */
+  --blue: #1A9CD8;
+  --blue-press: #147EB4;
+  --blue-tint: #E8F4FB;
+
+  /* deliberate dark (proof + final CTA only) */
+  --navy: #002F5D;
+  --navy-2: #041F36;
+
+  /* neutrals — one cool-grey family */
+  --ink: #0E1B26;      /* headings / near-black */
+  --slate: #55636E;    /* body / secondary */
+  --mist: #8896A1;     /* tertiary / hints */
+  --line: #E7EDF2;     /* hairlines */
+  --line-2: #DCE5EC;   /* stronger hairline */
+  --paper: #FAFCFD;    /* page */
+  --surface: #FFFFFF;
+  --tint: #EFF4F8;     /* borderless soft surface */
+
+  /* one semantic-only colour: success (used once, on booking confirm) */
+  --ok: #1FA97F;
+
+  /* type scale (mobile) */
+  --fs-hero: 32px;
+  --fs-h2: 23px;
+  --fs-h3: 16.5px;
+  --fs-body: 14px;
+  --fs-small: 12.5px;
+  --fs-micro: 11px;
+
+  /* spacing (4px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+
+  /* ONE radius scale */
+  --r-lg:20px; --r-md:14px; --r-sm:10px; --r-pill:999px;
+
+  /* navy-tinted elevation, soft */
+  --sh-1: 0 1px 2px rgba(4,31,54,.05), 0 3px 10px rgba(4,31,54,.05);
+  --sh-2: 0 6px 20px rgba(4,31,54,.08), 0 1px 3px rgba(4,31,54,.06);
+  --sh-3: 0 16px 40px rgba(4,31,54,.14), 0 2px 6px rgba(4,31,54,.06);
+
+  --z-sticky:10; --z-sheet:20; --z-status:30;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { font-family: var(--font); }
+
+body {
+  font-family: var(--font);
+  background: #C3D0D9;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* everything inherits Poppins; set it explicitly on form/interactive too */
+button, input, textarea, select { font-family: var(--font); }
+
+/* ---------- artboard ---------- */
+.screen {
+  width: 390px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  margin: 40px auto;
+  font-family: var(--font);
+}
+
+/* ---------- iOS status bar ---------- */
+.statusbar {
+  height: 44px; display:flex; align-items:center; justify-content:space-between;
+  padding: 0 22px 0 26px; font-size:14px; font-weight:600; letter-spacing:.01em; color: var(--ink);
+}
+.statusbar .icons { display:flex; gap:6px; align-items:center; }
+.statusbar.on-dark { color:#fff; }
+
+/* ---------- header ---------- */
+.hd { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; }
+.hd img.logo { height:32px; width:auto; display:block; }
+.hd .hd-actions { display:flex; gap:8px; align-items:center; }
+.icon-btn {
+  width:40px; height:40px; border-radius:var(--r-sm);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--tint); color:var(--ink); border:none;
+}
+.icon-btn.solid { background:var(--ink); color:#fff; }
+
+/* ---------- type ---------- */
+h1,h2,h3 { text-wrap:balance; color:var(--ink); }
+h1 { font-size:var(--fs-hero); font-weight:600; line-height:1.12; letter-spacing:-0.025em; }
+h2 { font-size:var(--fs-h2); font-weight:600; line-height:1.2; letter-spacing:-0.02em; }
+h3 { font-size:var(--fs-h3); font-weight:600; line-height:1.3; letter-spacing:-0.01em; }
+p  { font-size:var(--fs-body); line-height:1.6; color:var(--slate); text-wrap:pretty; }
+em { font-style:italic; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* eyebrow — used sparingly (max 1 per ~3 sections) */
+.eyebrow { font-size:var(--fs-micro); font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--mist); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--font); font-weight:500; font-size:14px;
+  border-radius:var(--r-sm); padding:15px 20px; border:none; cursor:pointer;
+  letter-spacing:.002em;
+}
+.btn-primary { background:var(--blue); color:#fff; box-shadow:0 8px 20px rgba(26,156,216,.28); }
+.btn-dark    { background:var(--ink); color:#fff; }
+.btn-ghost   { background:var(--surface); color:var(--ink); border:1.5px solid var(--line-2); }
+.btn-on-navy { background:#fff; color:var(--navy); }
+.btn-link    { background:none; color:var(--blue); font-weight:500; padding:8px 2px; }
+
+/* ---------- chips ---------- */
+.chip {
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--font); font-size:var(--fs-small); font-weight:500; color:var(--ink);
+  background:var(--surface); border:1.5px solid var(--line-2); border-radius:var(--r-sm);
+  padding:10px 14px; white-space:nowrap;
+}
+.chip.sel { background:var(--ink); border-color:var(--ink); color:#fff; }
+
+/* ---------- sections ---------- */
+.sect { padding: var(--s12) var(--s5) var(--s10); }
+.sect-tight { padding: var(--s6) var(--s5) var(--s10); }
+.sect h2 { margin-bottom: 8px; }
+.sect .lead { max-width: 320px; }
+
+/* dark band grain */
+.grain::after {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* home indicator */
+.home-ind { height:34px; display:flex; align-items:center; justify-content:center; }
+.home-ind i { width:134px; height:5px; border-radius:3px; background:rgba(14,27,38,.85); }
+.home-ind.on-dark i { background:rgba(255,255,255,.85); }
+
+/* shared status-bar glyphs helper size */
+.sb-ico svg { display:block; }

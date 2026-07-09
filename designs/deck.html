@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hurix website redesign — UX design test</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+:root { --pw:1440px; --ph:810px; }
+body { background:#fff; }
+.page { width:var(--pw); height:var(--ph); position:relative; overflow:hidden; background:var(--paper); page-break-after:always; break-after:page; }
+.pi { position:absolute; inset:0; padding:52px 64px; }
+
+.run { position:absolute; left:64px; right:64px; bottom:26px; display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:var(--mist); font-weight:500; }
+.run b { color:var(--slate); font-weight:600; }
+.run .pn { font-variant-numeric:tabular-nums; }
+
+.k { font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
+.t { font-size:34px; font-weight:600; letter-spacing:-0.025em; color:var(--ink); margin-top:12px; line-height:1.14; }
+.sub { font-size:14px; color:var(--slate); margin-top:10px; max-width:760px; line-height:1.6; }
+
+.law { display:inline-flex; align-items:center; gap:5px; font-size:9.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--blue); background:var(--blue-tint); border-radius:6px; padding:3px 8px; white-space:nowrap; }
+
+/* cover */
+.cover { background:linear-gradient(168deg,#F7FBFD 0%,#E9F3FA 100%); }
+.cover .clogo { height:70px; }
+.cover .cb { position:absolute; left:64px; top:238px; max-width:940px; }
+.cover .ck { font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+.cover h1 { font-size:60px; font-weight:600; letter-spacing:-0.03em; color:var(--ink); line-height:1.07; margin-top:18px; }
+.cover h1 em { color:var(--blue); }
+.cover .cs { font-size:17px; color:var(--slate); margin-top:20px; line-height:1.6; max-width:720px; }
+.cover .cm { position:absolute; left:64px; bottom:64px; display:flex; gap:44px; font-size:13px; color:var(--slate); }
+.cover .cm b { display:block; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--mist); margin-bottom:5px; font-weight:600; }
+.cover .jr { position:absolute; right:64px; bottom:64px; display:flex; gap:10px; }
+.cover .jc { background:var(--surface); border-radius:12px; box-shadow:var(--sh-1); padding:12px 18px; font-size:12px; font-weight:600; color:var(--ink); }
+.cover .jc i { font-style:normal; display:block; font-size:9.5px; color:var(--blue); letter-spacing:.1em; margin-bottom:3px; }
+
+/* diagnosis */
+.cols { display:flex; gap:26px; margin-top:30px; }
+.panel { background:var(--surface); border-radius:18px; box-shadow:var(--sh-1); padding:24px 26px; }
+.panel h3 { font-size:15px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:9px; }
+.panel ul { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:11px; }
+.panel li { font-size:12px; line-height:1.55; color:var(--slate); padding-left:18px; position:relative; }
+.panel li::before { content:''; position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; }
+.panel.good li::before { background:var(--ok); }
+.panel.bad li::before { background:var(--slate); }
+.panel li b { color:var(--ink); font-weight:600; }
+.shot { border-radius:12px; box-shadow:var(--sh-2); overflow:hidden; background:var(--surface); border:1px solid var(--line); }
+.shot img { display:block; width:100%; }
+.shot-cap { font-size:10.5px; color:var(--mist); margin-top:8px; line-height:1.5; }
+
+.metrics { margin-top:26px; background:var(--ink); border-radius:18px; padding:20px 26px; display:flex; }
+.metric { flex:1; padding:0 22px; border-left:1px solid rgba(255,255,255,.12); }
+.metric:first-child { border-left:none; padding-left:0; }
+.metric .mv { font-size:24px; font-weight:600; letter-spacing:-0.02em; color:#7FC4E8; font-variant-numeric:tabular-nums; }
+.metric .mv small { font-size:13px; color:#B7CADA; font-weight:500; }
+.metric .mc { font-size:10.5px; color:#AFC0CE; margin-top:5px; line-height:1.45; }
+
+/* IA */
+.ia { display:flex; gap:26px; margin-top:28px; align-items:stretch; }
+.iac { flex:1; border-radius:18px; padding:22px 24px; }
+.iac.before { background:var(--tint); border:1px solid var(--line-2); }
+.iac.after { background:var(--surface); box-shadow:var(--sh-2); }
+.iac h3 { font-size:14px; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; }
+.iac h3 .law { text-transform:none; letter-spacing:.02em; background:var(--surface); color:var(--slate); }
+.iac.after h3 .law { background:var(--blue-tint); color:var(--blue); }
+.ial { margin-top:14px; display:flex; flex-direction:column; gap:7px; }
+.iai { font-size:11.5px; color:var(--slate); background:rgba(255,255,255,.72); border-radius:8px; padding:7px 11px; line-height:1.4; }
+.iac.before .iai { background:rgba(255,255,255,.5); opacity:.72; }
+.iai b { color:var(--ink); font-weight:600; }
+.iaa { align-self:center; color:var(--blue); flex:none; }
+.princ { display:flex; gap:13px; margin-top:24px; }
+.pr { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+.pr b { font-size:12.5px; font-weight:600; color:var(--ink); display:block; line-height:1.4; }
+.pr span { font-size:11px; color:var(--slate); line-height:1.5; display:block; margin:6px 0 9px; }
+
+/* bleed */
+.bleed { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.bleed img { max-width:95%; max-height:90%; border-radius:12px; box-shadow:var(--sh-2); border:1px solid var(--line); }
+
+/* phones overview — light frame, no black bezel */
+.phones { display:flex; gap:30px; margin-top:20px; justify-content:center; }
+.phone { width:218px; }
+.phone .pf { border-radius:24px; overflow:hidden; background:#fff; border:1px solid var(--line-2); box-shadow:var(--sh-3); }
+.phone .pf img { display:block; width:100%; }
+.phone .pc { text-align:center; margin-top:14px; }
+.phone .pc b { font-size:13px; font-weight:600; color:var(--ink); display:block; }
+.phone .pc span { font-size:11px; color:var(--mist); display:block; margin-top:3px; }
+
+/* annotated */
+.aw { display:flex; gap:34px; margin-top:24px; }
+.strip { display:flex; gap:14px; flex:none; }
+.strip .seg { border-radius:12px; overflow:hidden; box-shadow:var(--sh-2); background:#fff; border:1px solid var(--line); }
+.strip .seg img { display:block; }
+.rail { flex:1; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.an { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:13px 16px; }
+.an .ah { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.an .an-n { width:20px; height:20px; border-radius:7px; background:var(--ink); color:#fff; font-size:10.5px; font-weight:600; display:flex; align-items:center; justify-content:center; flex:none; font-variant-numeric:tabular-nums; }
+.an b { font-size:12.5px; font-weight:600; color:var(--ink); letter-spacing:-0.005em; }
+.an p { font-size:11px; line-height:1.55; color:var(--slate); margin-top:6px; }
+
+/* closing */
+.cg { display:flex; gap:26px; margin-top:28px; }
+.cc { flex:1; }
+.cc .panel { height:100%; }
+.kr { display:flex; gap:12px; margin-top:14px; }
+.kpi { flex:1; background:var(--tint); border-radius:11px; padding:12px 14px; }
+.kpi b { display:block; font-size:11.5px; font-weight:600; color:var(--ink); line-height:1.35; }
+.kpi span { display:block; font-size:10px; color:var(--slate); margin-top:4px; line-height:1.45; }
+</style>
+</head>
+<body>
+
+<!-- P1 cover -->
+<div class="page cover">
+  <div class="pi">
+    <img class="clogo" src="../assets/hurix-logo-25.png" alt="hurix digital, vision to innovation">
+    <div class="cb">
+      <div class="ck">UX design test, website redesign</div>
+      <h1>From 84 links to one question:<br>“What are you here to <em>solve?</em>”</h1>
+      <p class="cs">A mobile-first redesign of hurix.com that routes visitors by intent, proves every claim with evidence, and grades conversion to match readiness. Built on the site's own untapped assets.</p>
+    </div>
+    <div class="cm">
+      <span><b>Candidate</b>Anurag Adhikari</span>
+      <span><b>Date</b>July 2026</span>
+      <span><b>Deliverables</b>Flow, 4 hi-fi mobile screens, strategy</span>
+    </div>
+    <div class="jr">
+      <span class="jc"><i>01</i>Discover</span>
+      <span class="jc"><i>02</i>Explore</span>
+      <span class="jc"><i>03</i>Build trust</span>
+      <span class="jc"><i>04</i>Convert</span>
+    </div>
+  </div>
+</div>
+
+<!-- P2 diagnosis -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Diagnosis, hurix.com today</div>
+    <div class="t">Strong material, unstructured abundance</div>
+    <div class="cols">
+      <div class="panel good" style="flex:1.05;">
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 7"/></svg>What already works</h3>
+        <ul>
+          <li><b>Real proof exists.</b> 1,200+ clients (Kellogg's, JPMorgan Chase, Siemens, World Bank), 25 years, quantified case studies like a 45.2% turnover reduction.</li>
+          <li><b>11 genuinely useful calculators</b> (turnover cost, L&amp;D maturity). Ideal mid-funnel assets, currently buried in a dropdown.</li>
+          <li><b>Three real products</b>, Dictera, Equalsense, Illuminate, that can anchor a product story.</li>
+          <li><b>A distinctive brand mark</b> (wordmark and 25-year blocks) worth keeping untouched.</li>
+        </ul>
+      </div>
+      <div class="panel bad" style="flex:1.35;">
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--slate)" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>What breaks the experience</h3>
+        <ul>
+          <li><b>84 links in the header.</b> Seven org-chart categories, 35 sub-services, a typo live in the menu (“Faculty Suppoprt”). <i>Hick's Law, Miller's Law.</i></li>
+          <li><b>The value proposition is never stated.</b> The H1 is a slogan and the hero diagram says “TTT Services”, internal jargon. It fails the 5-second test.</li>
+          <li><b>The mobile homepage is ~125 screens tall</b> (105,879 px). Content renders after the footer, headings run H4 then H3.</li>
+          <li><b>One CTA for every intent</b>, “Book a FREE Call” everywhere. Researchers get no low-commitment path, and the contact form sits ~14 screens deep behind four office addresses.</li>
+        </ul>
+      </div>
+      <div style="flex:.9;">
+        <div class="shot" style="max-height:470px;"><img src="../assets/deck/hurix-megamenu2.png" alt="Current hurix.com desktop hero"></div>
+        <div class="shot-cap">Live site, July 2026. A slogan H1, a jargon ecosystem diagram, a single CTA. On mobile, the same content runs 125 screens deep.</div>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="mv num">84 <small>to 24</small></div><div class="mc">header links, restructured with progressive disclosure</div></div>
+      <div class="metric"><div class="mv num">125 <small>to ~10</small></div><div class="mc">mobile homepage screens of scroll</div></div>
+      <div class="metric"><div class="mv num">7 <small>to 5</small></div><div class="mc">top-level choices, renamed to user goals</div></div>
+      <div class="metric"><div class="mv num">1 <small>to 3</small></div><div class="mc">conversion rungs: learn, evaluate, talk</div></div>
+      <div class="metric"><div class="mv num">14 <small>to 0</small></div><div class="mc">screens between a visitor and the demo form, now a 1-tap sheet</div></div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">02</span></div>
+  </div>
+</div>
+
+<!-- P3 IA -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Information architecture</div>
+    <div class="t">From org chart to user goals</div>
+    <div class="ia">
+      <div class="iac before">
+        <h3>Before, 7 internal categories <span class="law">84 links exposed</span></h3>
+        <div class="ial">
+          <div class="iai"><b>AI Data Services</b>, 3 sub-services</div>
+          <div class="iai"><b>Cloud Solutions</b>, 5 sub-services</div>
+          <div class="iai"><b>Higher Education</b>, 3 sub-services</div>
+          <div class="iai"><b>K-12 Solutions</b>, 4 sub-services</div>
+          <div class="iai"><b>Publishing Services</b>, 4 sub-services</div>
+          <div class="iai"><b>Technology Solutions</b>, 7 sub-services</div>
+          <div class="iai"><b>Workforce Learning</b>, 5 sub-services</div>
+          <div class="iai">plus Products, Who we serve, Resources (20+ flat links), Partnerships, Blogs</div>
+        </div>
+      </div>
+      <span class="iaa"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <div class="iac after">
+        <h3>After, 5 goal doors <span class="law">2 taps to any service</span></h3>
+        <div class="ial">
+          <div class="iai"><b>Solutions</b>, 4 clusters named for the visitor's job: <b>train and upskill</b>, <b>create and transform content</b>, <b>teach and enroll</b>, <b>build with data and AI</b></div>
+          <div class="iai"><b>Products</b>, Dictera, Equalsense, Illuminate, each with a one-line value prop</div>
+          <div class="iai"><b>Industries</b>, education, publishing, BFSI, healthcare, energy, FMCG</div>
+          <div class="iai"><b>Resources</b>, case studies first, 11 calculators promoted, insights</div>
+          <div class="iai"><b>About</b>, company, awards, partnerships, careers</div>
+          <div class="iai">Persistent: search, role shortcuts, graded CTA. Guided search absorbs the rest <i>(Tesler's Law)</i>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="princ">
+      <div class="pr"><b>Route by intent, not department</b><span>Nav, guided search, and homepage all sort by the visitor's goal first.</span><span class="law">Jakob's, Hick's</span></div>
+      <div class="pr"><b>Show 5, reveal 35</b><span>Clusters open to services on demand. Forms move in 3-field steps.</span><span class="law">Progressive disclosure</span></div>
+      <div class="pr"><b>Claim, evidence, ask</b><span>Every page proves before it asks. Numbers link to sources.</span><span class="law">Social proof</span></div>
+      <div class="pr"><b>A ladder, not a cliff</b><span>Learn, evaluate, talk on every page, matched to readiness.</span><span class="law">Goal gradient</span></div>
+      <div class="pr"><b>Craft is credibility</b><span>AA contrast, one type family, one accent, zero defects.</span><span class="law">Aesthetic-usability</span></div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">03</span></div>
+  </div>
+</div>
+
+<!-- P4 user flow -->
+<div class="page">
+  <div class="bleed"><img src="../assets/deck/flow--userflow.png" alt="User flow diagram"></div>
+  <div class="run"><span><b>Deliverable 1</b>, user flow diagram</span><span class="pn">04</span></div>
+</div>
+
+<!-- P5 screens overview -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Deliverable 2, high-fidelity mobile designs</div>
+    <div class="t">Four screens, one system</div>
+    <p class="sub">390 by 844 canvas. Poppins throughout, one type family and no second font. The live logo, client marks, and brand palette used unchanged, with a single blue accent. Full screens on the following pages.</p>
+    <div class="phones">
+      <div class="phone"><div class="pf"><img src="../assets/deck/slices/front-home.png" alt="Homepage"></div><div class="pc"><b>Homepage</b><span>value prop and guided search up top</span></div></div>
+      <div class="phone"><div class="pf"><img src="../assets/deck/slices/front-nav.png" alt="Navigation"></div><div class="pc"><b>Navigation</b><span>5 goal doors, progressive disclosure</span></div></div>
+      <div class="phone"><div class="pf"><img src="../assets/deck/slices/front-sol.png" alt="Solution page"></div><div class="pc"><b>Solution, workforce learning</b><span>claim, evidence, graded ask</span></div></div>
+      <div class="phone"><div class="pf"><img src="../assets/deck/slices/front-lead.png" alt="Lead generation"></div><div class="pc"><b>Lead gen, demo sheet</b><span>3 steps of 3 fields, slot picker</span></div></div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">05</span></div>
+  </div>
+</div>
+
+<!-- P6 home annotated -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Screen 1, homepage</div>
+    <div class="t" style="font-size:26px;">Comprehension in viewport one, proof by viewport three</div>
+    <div class="aw">
+      <div class="strip">
+        <span class="seg" style="width:200px;"><img src="../assets/deck/slices/home-1.png" style="width:100%;"></span>
+        <span class="seg" style="width:200px;"><img src="../assets/deck/slices/home-2.png" style="width:100%;"></span>
+        <span class="seg" style="width:200px;"><img src="../assets/deck/slices/home-3.png" style="width:100%;"></span>
+        <span class="seg" style="width:200px;"><img src="../assets/deck/slices/home-4.png" style="width:100%;"></span>
+      </div>
+      <div class="rail">
+        <div class="an"><div class="ah"><span class="an-n">1</span><b>A plain value statement</b><span class="law">5-second test</span></div><p>“Digital learning and content, built for measurable outcomes.” Says what and who, with the italic emphasis in the same Poppins family, not a second font.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">2</span><b>Guided search, no status-dot theatre</b><span class="law">Tesler, Doherty</span></div><p>Zero-typing chips carry role and goal signals. The routed card returns a solution, a case study, and a calculator, with a plain human fallback. No pulsing dot, no gimmicks.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">3</span><b>Real client marks, early</b><span class="law">Social proof</span></div><p>Kellogg's, JPMorgan Chase, Siemens, World Bank. Actual assets from the live site, in grayscale, moved from 100 screens deep to viewport three.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">4</span><b>Roles, then an editorial index</b><span class="law">Jakob's, Hick's</span></div><p>Three role doors match the brief's audiences. The 35 services collapse into a numbered 01 to 04 index with hairlines, not colored cards.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">5</span><b>One dominant proof number</b><span class="law">Serial position</span></div><p>45.2% set large on a deliberate navy band, with sources. The close offers a demo or case studies, and “no sales sequence” lowers the cost of the ask.</p></div>
+      </div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">06</span></div>
+  </div>
+</div>
+
+<!-- P7 nav annotated -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Screen 2, navigation</div>
+    <div class="t" style="font-size:26px;">A mega menu that fits in a thumb</div>
+    <div class="aw">
+      <div class="strip">
+        <span class="seg" style="width:280px;"><img src="../assets/deck/slices/nav-1.png" style="width:100%;"></span>
+        <span class="seg" style="width:280px;"><img src="../assets/deck/slices/nav-2.png" style="width:100%;"></span>
+      </div>
+      <div class="rail">
+        <div class="an"><div class="ah"><span class="an-n">1</span><b>Search first, roles second</b><span class="law">Recognition over recall</span></div><p>Returning users search. First-timers pick a role chip. Both skip the tree entirely.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">2</span><b>Goal clusters as a numbered index</b><span class="law">Progressive disclosure</span></div><p>Five groups visible at once, down from 84 links. Opening a cluster reveals its services with the overview pinned first. Depth on demand, never all at once.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">3</span><b>Meta as scent</b><span class="law">Information scent</span></div><p>“Dictera, Equalsense, Illuminate” and “11 free tools” tell users what is behind a door before they open it.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">4</span><b>One featured item, plainly labelled</b><span class="law">Von Restorff</span></div><p>A single navy case-study card stands out because nothing competes with it. Labelled “Case study”, not a poetic “From the field”.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">5</span><b>Bottom-anchored actions</b><span class="law">Fitts's Law</span></div><p>Book a demo, contact, and case studies sit in the thumb zone, without scrolling the menu.</p></div>
+      </div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">07</span></div>
+  </div>
+</div>
+
+<!-- P8 solution annotated -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Screen 3, solution page, workforce learning</div>
+    <div class="t" style="font-size:26px;">Claim, evidence, ask, in that order</div>
+    <div class="aw">
+      <div class="strip">
+        <span class="seg" style="width:245px;"><img src="../assets/deck/slices/sol-1.png" style="width:100%;"></span>
+        <span class="seg" style="width:245px;"><img src="../assets/deck/slices/sol-2.png" style="width:100%;"></span>
+        <span class="seg" style="width:245px;"><img src="../assets/deck/slices/sol-3.png" style="width:100%;"></span>
+      </div>
+      <div class="rail">
+        <div class="an"><div class="ah"><span class="an-n">1</span><b>Outcome headline and proof chip</b><span class="law">Anchoring</span></div><p>“Training your people finish. Results your CFO can see.” The 45.2% chip anchors the promise to a real engagement before any feature talk.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">2</span><b>Five services as a divided list</b><span class="law">Scannability</span></div><p>One concrete line each (“Legacy Flash rebuilt as trackable modules”), on hairlines instead of five identical boxed cards.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">3</span><b>Pilot-first process</b><span class="law">Commitment and consistency</span></div><p>Week-labelled steps de-risk the engagement: one course, one team, judge us, then scale.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">4</span><b>Inline case study and cross-sell</b><span class="law">Social proof</span></div><p>Evidence lives beside the claim it supports. Dictera catches build-versus-buy visitors before they bounce.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">5</span><b>Lead magnet and sticky graded bar</b><span class="law">Goal gradient, Zeigarnik</span></div><p>“Not ready to talk?” routes cold visitors to the maturity calculator, a captured lead instead of a lost tab. Demo and question stay one tap away.</p></div>
+      </div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">08</span></div>
+  </div>
+</div>
+
+<!-- P9 leadgen annotated -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Screen 4, lead generation</div>
+    <div class="t" style="font-size:26px;">A demo booking that respects the visitor</div>
+    <div class="aw">
+      <div class="strip">
+        <span class="seg" style="width:250px;"><img src="../assets/deck/04-leadgen--leadgen-form.png" style="width:100%;"></span>
+        <span class="seg" style="width:250px;"><img src="../assets/deck/04-leadgen--leadgen-done.png" style="width:100%;"></span>
+      </div>
+      <div class="rail">
+        <div class="an"><div class="ah"><span class="an-n">1</span><b>Bottom sheet, not a page</b><span class="law">Fitts's, context</span></div><p>Opens over the current page from any CTA, so the visitor never loses their place. Replaces a contact page that ran 21 screens.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">2</span><b>3 steps of 3 fields, progress shown</b><span class="law">Zeigarnik, goal gradient</span></div><p>Need, team, contact. The bar shows two steps done, “Last step” names the finish line. Completed answers stay visible as ticks.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">3</span><b>Slot picking beats “we'll call you”</b><span class="law">Control and certainty</span></div><p>Concrete times in the visitor's timezone. The confirm button repeats the choice, so there is no ambiguity about what happens next.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">4</span><b>Trust microcopy at the hesitation</b><span class="law">Objection handling</span></div><p>“A solutions architect, not a sales rep. One invite, one prep note, no email sequence.” Placed under the commit button.</p></div>
+        <div class="an"><div class="ah"><span class="an-n">5</span><b>Peak-end confirmation</b><span class="law">Peak-end rule</span></div><p>Named architect, exact time, and two “while you wait” resources. The last moment gives value instead of a dead thank-you page.</p></div>
+      </div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">09</span></div>
+  </div>
+</div>
+
+<!-- P10 outcomes -->
+<div class="page">
+  <div class="pi">
+    <div class="k">Strategy, how this moves the four objectives</div>
+    <div class="t" style="font-size:28px;">Measurable by design</div>
+    <div class="cg">
+      <div class="cc" style="flex:1.25;">
+        <div class="panel">
+          <h3>Objective, mechanism, metric</h3>
+          <div class="kr">
+            <div class="kpi"><b>Immediate clarity</b><span>Plain 12-word H1, plain clusters, jargon removed. Measure by 5-second test and entry-page bounce.</span></div>
+            <div class="kpi"><b>Frictionless navigation</b><span>5 doors, guided search, role chips, any service in 2 taps. Measure by nav depth and search exits.</span></div>
+          </div>
+          <div class="kr">
+            <div class="kpi"><b>Trust</b><span>Claim, evidence, ask grammar. Real logos and numbers early. Measure by case-study CTR and scroll depth.</span></div>
+            <div class="kpi"><b>Lead generation</b><span>3-rung ladder, 1-tap sheet, calculators in context. Measure by demo CVR and lead mix by intent.</span></div>
+          </div>
+          <div class="kr">
+            <div class="kpi" style="background:var(--blue-tint);"><b>The guided layer is measurable too</b><span>Usage rate, route-acceptance rate, and human-fallback rate tell Hurix which intents the IA still fails. A feedback loop for the taxonomy itself.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="panel">
+          <h3>Key assumptions</h3>
+          <ul style="list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+            <li style="font-size:11.5px; line-height:1.55; color:var(--slate); padding-left:16px; position:relative;"><span style="position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; background:var(--blue);"></span>Workforce learning and education content are the commercial priority, inferred from homepage emphasis and case-study mix.</li>
+            <li style="font-size:11.5px; line-height:1.55; color:var(--slate); padding-left:16px; position:relative;"><span style="position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; background:var(--blue);"></span>The guided search can launch on existing site search and routing rules. Designs specify the contract, input to suggestion card, not the model.</li>
+            <li style="font-size:11.5px; line-height:1.55; color:var(--slate); padding-left:16px; position:relative;"><span style="position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; background:var(--blue);"></span>B2B buyers research on mobile. Desktop inherits the same IA, with the sheet becoming a side panel.</li>
+            <li style="font-size:11.5px; line-height:1.55; color:var(--slate); padding-left:16px; position:relative;"><span style="position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; background:var(--blue);"></span>Brand equity lives in the wordmark, the blue, and the 25-year mark. All reused unchanged from live-site assets.</li>
+            <li style="font-size:11.5px; line-height:1.55; color:var(--slate); padding-left:16px; position:relative;"><span style="position:absolute; left:0; top:6px; width:6px; height:6px; border-radius:2px; background:var(--blue);"></span>Existing content inventory is accurate. Launch needs no net-new content.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari, Figma working file accompanies this PDF</span><span class="pn">10</span></div>
+  </div>
+</div>
+
+</body>
+</html>

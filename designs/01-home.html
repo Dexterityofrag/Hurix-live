@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hurix redesign — homepage (mobile) v2</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ---------- hero ---------- */
+.hero { padding: 6px 20px 8px; }
+.hero h1 { margin: 14px 0 12px; }
+.hero h1 em { color: var(--blue); font-weight:600; }
+.hero > p { max-width: 330px; }
+
+/* ---------- guided search (AI layer) ---------- */
+.router {
+  margin-top: 22px; background: var(--surface); border-radius: var(--r-lg);
+  box-shadow: var(--sh-3); padding: 20px 18px;
+}
+.router .rt-cap { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+.router .rt-cap svg { color: var(--blue); }
+.router .rt-cap span { font-size: var(--fs-micro); font-weight:600; letter-spacing:.1em; text-transform:uppercase; color: var(--slate); }
+.router h2 { font-size: 19px; margin-bottom: 15px; }
+.router .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:13px; }
+.router .free {
+  display:flex; align-items:center; gap:10px; border:1.5px solid var(--line-2);
+  border-radius:var(--r-sm); padding:13px 14px; color:var(--mist); font-size:var(--fs-small);
+}
+.router .free .send {
+  margin-left:auto; width:32px; height:32px; border-radius:9px; flex:none;
+  background:var(--blue); display:flex; align-items:center; justify-content:center;
+}
+.route-out { margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+.route-out .ro-tag { font-size:var(--fs-micro); color:var(--mist); margin-bottom:11px; }
+.route-out .ro-tag b { color:var(--slate); font-weight:600; }
+.sugg { border:1.5px solid var(--line-2); border-radius:var(--r-md); padding:16px; }
+.sugg .s-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.sugg h3 { font-size:15.5px; color:var(--navy); }
+.sugg .s-sub { font-size:var(--fs-small); color:var(--slate); margin-top:4px; line-height:1.5; }
+.sugg .go { width:34px; height:34px; flex:none; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; }
+.sugg .s-links { display:flex; flex-direction:column; gap:9px; margin-top:14px; }
+.sugg .s-link { display:flex; align-items:flex-start; gap:9px; font-size:var(--fs-small); color:var(--slate); }
+.sugg .s-link svg { flex:none; margin-top:2px; color:var(--blue); }
+.sugg .s-link b { color:var(--ink); font-weight:600; }
+.human { margin-top:13px; }
+.human a { font-size:var(--fs-small); color:var(--slate); border-bottom:1px solid var(--line-2); padding-bottom:1px; }
+
+/* ---------- proof strip under hero ---------- */
+.trust { padding: 30px 20px 8px; }
+.trust .t-line { font-size:var(--fs-small); color:var(--slate); margin-bottom:16px; }
+.trust .t-line b { color:var(--ink); font-weight:600; }
+.logos-row { display:flex; align-items:center; gap:20px; overflow:hidden; }
+.logos-row img { height:26px; width:auto; opacity:.85; flex:none; filter:grayscale(1); }
+.logos-row.r2 { margin-top:16px; }
+
+/* ---------- personas ---------- */
+.roles { display:flex; flex-direction:column; }
+.role {
+  display:flex; align-items:center; gap:15px; padding:18px 2px;
+  border-top:1px solid var(--line); text-decoration:none;
+}
+.role:first-child { border-top:none; }
+.role .r-ic { width:42px; height:42px; flex:none; border-radius:var(--r-sm); background:var(--tint); color:var(--navy); display:flex; align-items:center; justify-content:center; }
+.role .r-tx { flex:1; }
+.role .r-tx b { display:block; font-size:14.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.role .r-tx span { display:block; font-size:var(--fs-small); color:var(--slate); margin-top:2px; line-height:1.45; }
+.role .r-arr { color:var(--mist); flex:none; }
+
+/* ---------- solutions: editorial index ---------- */
+.index { margin-top: 6px; }
+.ix {
+  display:grid; grid-template-columns: 46px 1fr auto; align-items:start; gap:0 14px;
+  padding: 20px 2px; border-top:1px solid var(--line-2); text-decoration:none;
+}
+.ix .ix-n { font-size:22px; font-weight:600; color:var(--mist); font-variant-numeric:tabular-nums; line-height:1.2; letter-spacing:-0.02em; }
+.ix .ix-body b { display:block; font-size:16.5px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.ix .ix-body span { display:block; font-size:var(--fs-small); color:var(--slate); margin-top:5px; line-height:1.55; }
+.ix .ix-body .ix-count { display:inline-block; margin-top:9px; font-size:var(--fs-micro); font-weight:500; color:var(--mist); }
+.ix .ix-arr { color:var(--ink); margin-top:4px; }
+
+/* ---------- proof (dark moment #1) ---------- */
+.proof { position:relative; background:linear-gradient(168deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; padding: 44px 20px 40px; }
+.proof .p-cap { font-size:var(--fs-micro); font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:#7FC4E8; margin-bottom:22px; }
+.proof .hero-stat { position:relative; z-index:1; }
+.proof .hs-num { font-size:72px; font-weight:600; letter-spacing:-0.04em; line-height:.9; color:#fff; font-variant-numeric:tabular-nums; }
+.proof .hs-num small { font-size:34px; }
+.proof .hs-what { font-size:16px; line-height:1.5; color:#D5E4F0; margin-top:16px; max-width:290px; }
+.proof .hs-src { font-size:var(--fs-micro); color:#7E97AC; margin-top:12px; }
+.proof .p-split { display:flex; gap:14px; margin-top:30px; position:relative; z-index:1; }
+.proof .p-mini { flex:1; padding-top:18px; border-top:1px solid rgba(255,255,255,.16); }
+.proof .p-mini .m-num { font-size:30px; font-weight:600; letter-spacing:-0.03em; color:#fff; font-variant-numeric:tabular-nums; }
+.proof .p-mini .m-what { font-size:var(--fs-small); color:#B7CADA; margin-top:6px; line-height:1.45; }
+.proof .p-link { margin-top:28px; position:relative; z-index:1; }
+.proof .p-link a { color:#7FC4E8; font-size:var(--fs-small); font-weight:500; display:inline-flex; align-items:center; gap:7px; }
+
+/* ---------- products ---------- */
+.prods { display:flex; flex-direction:column; }
+.prod { display:flex; align-items:center; gap:14px; padding:17px 2px; border-top:1px solid var(--line); text-decoration:none; }
+.prod:first-child { border-top:none; }
+.prod .p-name { display:flex; align-items:center; gap:9px; }
+.prod .p-name b { font-size:16px; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+.prod .p-name .tag { display:inline-block; font-size:9.5px; font-weight:600; letter-spacing:.06em; color:var(--blue); background:var(--blue-tint); border-radius:5px; padding:3px 7px; line-height:1; }
+.prod .p-tx { flex:1; }
+.prod .p-desc { display:block; font-size:var(--fs-small); color:var(--slate); margin-top:4px; line-height:1.45; }
+.prod .p-arr { color:var(--mist); flex:none; }
+
+/* ---------- calculators ---------- */
+.tools { display:flex; flex-direction:column; gap:10px; }
+.tool { display:flex; align-items:center; gap:14px; background:var(--tint); border-radius:var(--r-md); padding:16px; text-decoration:none; }
+.tool .t-tx { flex:1; }
+.tool .t-tx b { display:block; font-size:14px; font-weight:600; color:var(--ink); letter-spacing:-0.005em; }
+.tool .t-tx span { display:block; font-size:var(--fs-small); color:var(--slate); margin-top:2px; }
+.tool .t-arr { color:var(--navy); flex:none; }
+.tools-all { margin-top:16px; }
+.tools-all a { font-size:var(--fs-small); font-weight:500; color:var(--blue); display:inline-flex; align-items:center; gap:6px; }
+
+/* ---------- final CTA (dark moment #2) ---------- */
+.cta { position:relative; background:linear-gradient(168deg, var(--navy) 0%, var(--navy-2) 100%); color:#fff; padding:40px 20px 42px; }
+.cta h2 { color:#fff; font-size:24px; max-width:290px; }
+.cta p { color:#B7CADA; margin-top:12px; max-width:300px; }
+.cta .btn-primary { margin-top:22px; }
+.cta .btn-on-navy { margin-top:10px; }
+.cta .cta-note { font-size:var(--fs-micro); color:#7E97AC; margin-top:14px; }
+
+/* ---------- footer ---------- */
+footer { padding:36px 20px 8px; background:var(--paper); }
+footer .f-logo { height:28px; }
+footer .f-grid { display:flex; gap:26px; margin-top:22px; }
+footer .f-col b { font-size:var(--fs-micro); font-weight:600; letter-spacing:.11em; text-transform:uppercase; color:var(--mist); display:block; margin-bottom:11px; }
+footer .f-col a { display:block; font-size:var(--fs-small); color:var(--slate); padding:5px 0; text-decoration:none; }
+footer .f-legal { display:flex; gap:14px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:24px; padding-top:16px; font-size:var(--fs-micro); color:var(--mist); }
+footer .f-legal a { color:var(--mist); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="screen" id="home">
+
+  <div class="statusbar">
+    <span class="num">9:41</span>
+    <span class="icons sb-ico">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 9.2a1.4 1.4 0 1 0 0 1.8 1.4 1.4 0 0 0 0-1.8zM7.5 6c1.5 0 2.9.6 3.9 1.6l-1.3 1.3a3.7 3.7 0 0 0-5.2 0L3.6 7.6A5.5 5.5 0 0 1 7.5 6zM7.5 2.5c2.5 0 4.8 1 6.5 2.7l-1.3 1.3A7.3 7.3 0 0 0 7.5 4.3c-2 0-3.8.8-5.2 2.2L1 5.2A9.2 9.2 0 0 1 7.5 2.5z"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".4"/></svg>
+    </span>
+  </div>
+
+  <header class="hd">
+    <img class="logo" src="../assets/hurix-logo-25.png" alt="hurix digital, vision to innovation">
+    <span class="hd-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn solid" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
+      </button>
+    </span>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <h1>Digital learning and content, built for <em>measurable outcomes</em>.</h1>
+    <p>eLearning, content transformation, accessibility, and AI data services for education and enterprise teams.</p>
+
+    <div class="router">
+      <div class="rt-cap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16l-1.8-4.5L5 9.7l5.2-1.8z"/></svg>
+        <span>Guided search</span>
+      </div>
+      <h2>What are you here to solve?</h2>
+      <div class="chips">
+        <span class="chip sel">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 7"/></svg>
+          Train a workforce
+        </span>
+        <span class="chip">Digitize content</span>
+        <span class="chip">Meet accessibility rules</span>
+        <span class="chip">Launch online courses</span>
+      </div>
+      <div class="free">
+        Or describe your project in a sentence
+        <span class="send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </div>
+
+      <div class="route-out">
+        <div class="ro-tag">For <b>“Train a workforce”</b>, start here</div>
+        <div class="sugg">
+          <div class="s-top">
+            <div>
+              <h3>Workforce learning</h3>
+              <div class="s-sub">Custom content, localization in 40+ languages, simulations.</div>
+            </div>
+            <span class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="s-links">
+            <span class="s-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <span>Case study, <b>45.2% lower turnover</b> after a role based program</span>
+            </span>
+            <span class="s-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6M21 16V8"/></svg>
+              <span>Free tool, the <b>L&amp;D maturity index</b>, three minutes</span>
+            </span>
+          </div>
+        </div>
+        <div class="human"><a href="/contact">Prefer to talk to a person?</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- trust strip -->
+  <section class="trust">
+    <div class="t-line"><b>1,200+ organizations</b> across 25 years, in 25+ countries.</div>
+    <div class="logos-row">
+      <img src="../assets/clients/logo-3.webp" alt="Kellogg's">
+      <img src="../assets/clients/logo-5.webp" alt="JPMorgan Chase">
+      <img src="../assets/clients/logo-12.webp" alt="Siemens">
+    </div>
+    <div class="logos-row r2">
+      <img src="../assets/clients/logo-8.webp" alt="The World Bank">
+      <img src="../assets/clients/logo-7.webp" alt="Schneider Electric">
+      <img src="../assets/clients/logo-2.webp" alt="Trafigura">
+    </div>
+  </section>
+
+  <!-- personas -->
+  <section class="sect">
+    <h2>Start with your role</h2>
+    <p class="lead">Three doors into the same catalogue, sorted by the job you are hiring us for.</p>
+    <div class="roles" style="margin-top:20px;">
+      <a class="role">
+        <span class="r-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 3.8a3.2 3.2 0 0 1 0 6.4M17.5 14.5c2 .5 3.2 1.9 3.6 4"/></svg></span>
+        <span class="r-tx"><b>Learning &amp; development</b><span>Upskill at scale and prove ROI to the board.</span></span>
+        <span class="r-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="role">
+        <span class="r-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span class="r-tx"><b>IT and engineering</b><span>Modernize platforms and add AI without the risk.</span></span>
+        <span class="r-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="role">
+        <span class="r-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 3v5h5"/></svg></span>
+        <span class="r-tx"><b>Content and publishing</b><span>Digitize backlists and hit WCAG 2.2 at scale.</span></span>
+        <span class="r-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- solutions: editorial index -->
+  <section class="sect-tight">
+    <h2>What we do</h2>
+    <p class="lead">Thirty five services, grouped by the outcome you need. Not by our org chart.</p>
+    <div class="index" style="margin-top:16px;">
+      <a class="ix">
+        <span class="ix-n num">01</span>
+        <span class="ix-body">
+          <b>Train and upskill people</b>
+          <span>Custom learning content, translation and localization, simulated learning, consulting.</span>
+          <span class="ix-count num">5 services</span>
+        </span>
+        <span class="ix-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+      </a>
+      <a class="ix">
+        <span class="ix-n num">02</span>
+        <span class="ix-body">
+          <b>Create and transform content</b>
+          <span>Digital content transformation, pre-press and editorial, accessibility remediation, conversion.</span>
+          <span class="ix-count num">6 services</span>
+        </span>
+        <span class="ix-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+      </a>
+      <a class="ix">
+        <span class="ix-n num">03</span>
+        <span class="ix-body">
+          <b>Teach and enroll students</b>
+          <span>K-12 course development, higher-ed content and learning, enrollment, faculty support.</span>
+          <span class="ix-count num">7 services</span>
+        </span>
+        <span class="ix-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+      </a>
+      <a class="ix">
+        <span class="ix-n num">04</span>
+        <span class="ix-body">
+          <b>Build with data and AI</b>
+          <span>AI data and annotation, analytics, cloud services, bespoke engineering, chatbots.</span>
+          <span class="ix-count num">8 services</span>
+        </span>
+        <span class="ix-arr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- proof: dark moment -->
+  <section class="proof grain">
+    <div class="p-cap">Results clients report</div>
+    <div class="hero-stat">
+      <div class="hs-num num">45.2<small>%</small></div>
+      <div class="hs-what">lower staff turnover after a role based training program.</div>
+      <div class="hs-src num">Recreational medicine company, 12 month engagement</div>
+    </div>
+    <div class="p-split">
+      <div class="p-mini">
+        <div class="m-num num">10M+</div>
+        <div class="m-what">learners on platforms and courseware Hurix has built</div>
+      </div>
+      <div class="p-mini">
+        <div class="m-num num">70%</div>
+        <div class="m-what">faster content conversion with AI assisted pipelines</div>
+      </div>
+    </div>
+    <div class="p-link"><a>Read the case studies <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <!-- products -->
+  <section class="sect">
+    <h2>Products</h2>
+    <div class="prods" style="margin-top:16px;">
+      <a class="prod">
+        <span class="p-tx">
+          <span class="p-name"><b>Dictera</b><span class="tag">AI</span></span>
+          <span class="p-desc">Author assessments and courseware with AI.</span>
+        </span>
+        <span class="p-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="prod">
+        <span class="p-tx">
+          <span class="p-name"><b>Equalsense</b></span>
+          <span class="p-desc">Audit and fix digital accessibility at scale.</span>
+        </span>
+        <span class="p-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="prod">
+        <span class="p-tx">
+          <span class="p-name"><b>Illuminate</b></span>
+          <span class="p-desc">Deliver interactive courseware anywhere.</span>
+        </span>
+        <span class="p-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- calculators -->
+  <section class="sect-tight">
+    <h2>Free calculators</h2>
+    <p class="lead">The numbers our consultants run in real scoping calls, open for anyone.</p>
+    <div class="tools" style="margin-top:18px;">
+      <a class="tool">
+        <span class="t-tx"><b>What does employee turnover cost you?</b><span>Two minutes, one number your CFO will recognize.</span></span>
+        <span class="t-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="tool">
+        <span class="t-tx"><b>How mature is your L&amp;D function?</b><span>Benchmark against 400+ teams in three minutes.</span></span>
+        <span class="t-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <div class="tools-all"><a>All 11 calculators <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+
+  <!-- final CTA: dark moment -->
+  <section class="cta grain">
+    <h2>See it on your own content.</h2>
+    <p>Bring one course, document, or dataset. In 30 minutes a solutions architect shows you what we would do with it.</p>
+    <button class="btn btn-primary">Book a demo</button>
+    <button class="btn btn-on-navy">Browse case studies</button>
+    <div class="cta-note">Name and work email only. No sales sequence.</div>
+  </section>
+
+  <footer>
+    <img class="f-logo" src="../assets/hurix-logo-25.png" alt="hurix digital">
+    <div class="f-grid">
+      <div class="f-col">
+        <b>Solutions</b>
+        <a>Train and upskill</a><a>Content transformation</a><a>Education</a><a>Data and AI</a>
+      </div>
+      <div class="f-col">
+        <b>Company</b>
+        <a>Products</a><a>Case studies</a><a>About and awards</a><a>Careers</a>
+      </div>
+    </div>
+    <div class="f-legal">
+      <span>© 2026 Hurix Digital</span><a>Privacy</a><a>Terms</a><a>Accessibility</a>
+    </div>
+  </footer>
+
+  <div class="home-ind"><i></i></div>
+</div>
+</body>
+</html>
