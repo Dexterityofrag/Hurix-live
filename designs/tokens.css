@@ -91,9 +91,11 @@ button, input, textarea, select { font-family: var(--font); }
    stretched desktop page. On real phones it fills the screen.
    ============================================================ */
 
-/* Desktop + tablet: render the screen inside a phone device frame */
+/* Desktop + tablet: render the screen inside a phone device frame.
+   Scoped with :has(.screen) so the wide deck/flow pages (which load
+   this same stylesheet but are NOT mobile artboards) are untouched. */
 @media (min-width: 480px) {
-  body {
+  body:has(.screen) {
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -119,12 +121,82 @@ button, input, textarea, select { font-family: var(--font); }
 
 /* Real phones: let the artboard fill the viewport edge-to-edge */
 @media (max-width: 479px) {
-  body { background: var(--paper); }
+  body:has(.screen) { background: var(--paper); }
   .screen {
     width: 100%;
     margin: 0;
     min-height: 100vh;
   }
+}
+
+/* ============================================================
+   MOTION — tasteful micro-animations
+   CSS-only, so content is always visible even if nothing scripts.
+   Entrance cascades on load; interactive elements get tactile
+   hover/press feedback. Fully disabled under reduced-motion.
+   ============================================================ */
+
+@keyframes fadeUp   { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes phoneIn  { from { opacity:0; transform: translateY(22px) scale(.985); } to { opacity:1; transform:none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Longhand (no `animation:` shorthand) so the per-child animation-delay
+     stagger below is not reset to 0 by the base rule. */
+
+  /* the phone itself arrives (desktop frame only) */
+  body:has(.screen) .screen {
+    animation-name: phoneIn; animation-duration: .7s; animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.22,.61,.36,1);
+  }
+
+  /* content blocks cascade in — skip phone chrome & full-bleed layers */
+  .screen > *:not(.statusbar):not(.home-ind):not(.behind):not(.scrim):not(.fh) {
+    animation-name: fadeUp; animation-duration: .6s; animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.22,.61,.36,1);
+  }
+  .screen > *:nth-child(2)  { animation-delay: .06s; }
+  .screen > *:nth-child(3)  { animation-delay: .12s; }
+  .screen > *:nth-child(4)  { animation-delay: .18s; }
+  .screen > *:nth-child(5)  { animation-delay: .24s; }
+  .screen > *:nth-child(6)  { animation-delay: .30s; }
+  .screen > *:nth-child(n+7){ animation-delay: .36s; }
+
+  /* inside the lead-gen bottom sheet, stagger the form rows */
+  .sheet > *:not(.grab) {
+    animation-name: fadeUp; animation-duration: .5s; animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.22,.61,.36,1);
+  }
+  .sheet > *:nth-child(3){ animation-delay: .10s; }
+  .sheet > *:nth-child(4){ animation-delay: .16s; }
+  .sheet > *:nth-child(5){ animation-delay: .22s; }
+  .sheet > *:nth-child(n+6){ animation-delay: .28s; }
+
+  /* user-flow nodes settle in */
+  .node {
+    animation-name: fadeUp; animation-duration: .55s; animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.22,.61,.36,1);
+  }
+}
+
+/* Tactile feedback on interactive elements (all pages, harmless) */
+.btn, .chip, .icon-btn, .send, .f-input {
+  transition: transform .16s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease,
+              border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.btn:hover        { transform: translateY(-1px); }
+.btn:active       { transform: translateY(1px) scale(.99); }
+.btn-primary:hover{ box-shadow: 0 12px 28px rgba(26,156,216,.36); }
+.chip:hover       { border-color: var(--blue); transform: translateY(-1px); }
+.chip:active      { transform: scale(.97); }
+.icon-btn:hover   { transform: translateY(-1px); }
+.icon-btn:active  { transform: scale(.93); }
+.send:hover       { transform: translateY(-1px) scale(1.03); }
+
+.svc-row, .step, .slot, .sugg, .human, .an, .m-roles > *, .clus {
+  transition: transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease, border-color .16s ease;
+}
+.svc-row:hover, .slot:hover, .sugg:hover, .step:hover {
+  transform: translateY(-2px); box-shadow: var(--sh-2);
 }
 
 /* ---------- iOS status bar ---------- */
