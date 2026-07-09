@@ -130,6 +130,26 @@ body {
 .ba-sub { font-weight:400; color:var(--slate); margin-top:3px; font-size:11.5px; }
 .ba-why { margin-top:18px; background:var(--blue-tint); border-radius:12px; padding:14px 20px; font-size:11.5px; line-height:1.55; color:var(--slate); }
 .ba-why b { color:var(--ink); font-weight:600; }
+
+/* visual before / after, screen by screen */
+.bafa { display:flex; gap:22px; margin-top:20px; }
+.bacol { flex:1; min-width:0; display:flex; flex-direction:column; }
+.bacol-h { font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:10px; }
+.bacol-h span { color:var(--mist); font-weight:600; }
+.bapair { display:flex; align-items:center; gap:8px; }
+.baph { flex:1; min-width:0; position:relative; aspect-ratio:390/620; border-radius:14px; overflow:hidden; border:1px solid var(--line-2); box-shadow:var(--sh-2); background:#fff; }
+.baph img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.baph .tag { position:absolute; top:8px; left:8px; font-size:8.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.92); color:var(--slate); box-shadow:0 1px 3px rgba(4,31,54,.12); }
+.baph .tag.aft { background:var(--blue); color:#fff; }
+.baarr { color:var(--blue); font-size:15px; flex:none; }
+.bacap { font-size:10.5px; line-height:1.5; color:var(--slate); margin-top:11px; }
+.bacap b { color:var(--ink); font-weight:600; }
+.bacap i { font-style:normal; color:var(--blue-press); font-weight:600; }
+.bastrip { display:flex; gap:0; margin-top:18px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.bastrip div { flex:1; padding:11px 16px; font-size:11px; color:var(--slate); }
+.bastrip div + div { border-left:1px solid var(--line); }
+.bastrip b { color:var(--ink); font-weight:600; font-size:13px; }
+.bastrip b i { font-style:normal; color:var(--blue); }
 </style>
 </head>
 <body>
@@ -357,60 +377,54 @@ body {
 <!-- P10 before / after -->
 <div class="page">
   <div class="pi">
-    <div class="k">The redesign, measured</div>
+    <div class="k">The redesign, screen by screen</div>
     <div class="t" style="font-size:28px;">Before and after</div>
-    <div class="sub">The same content and brand, re-expressed. Every number below is a defect removed, and every removal traces to a named principle.</div>
-    <div class="ba">
-      <div class="ba-row ba-head">
-        <div class="ba-c">Metric</div>
-        <div class="ba-c">Hurix.com today</div>
-        <div class="ba-c"></div>
-        <div class="ba-c">Redesign</div>
+    <div class="sub">The same content and brand, re-expressed. Left is hurix.com today, right is the redesign, first viewport of each.</div>
+    <div class="bafa">
+      <div class="bacol">
+        <div class="bacol-h"><span>01</span> Homepage</div>
+        <div class="bapair">
+          <div class="baph"><span class="tag">Before</span><img src="../assets/deck/before/home.png" alt="Current hurix.com homepage"></div>
+          <span class="baarr">&rarr;</span>
+          <div class="baph"><span class="tag aft">After</span><img src="../assets/deck/slices/front-home.png" alt="Redesigned homepage"></div>
+        </div>
+        <div class="bacap">A slogan H1 and jargon "Ecosystem" wheel become a 12-word promise and a guided-search router. <i>Hick's, Tesler's.</i></div>
       </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Header navigation<small>Hick's Law, Jakob's Law</small></div>
-        <div class="ba-c ba-before">84 links across 7 org-chart categories</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>5 goal doors</b><span class="ba-sub">&le;30 links, progressive disclosure</span></div>
+      <div class="bacol">
+        <div class="bacol-h"><span>02</span> Navigation</div>
+        <div class="bapair">
+          <div class="baph"><span class="tag">Before</span><img src="../assets/deck/before/nav.png" alt="Current hurix.com navigation"></div>
+          <span class="baarr">&rarr;</span>
+          <div class="baph"><span class="tag aft">After</span><img src="../assets/deck/slices/front-nav.png" alt="Redesigned navigation"></div>
+        </div>
+        <div class="bacap">84 links across 7 org-chart categories become 5 goal doors with role shortcuts and search. <i>Progressive disclosure, Fitts's.</i></div>
       </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Mobile homepage length<small>Cognitive load, aesthetic-usability</small></div>
-        <div class="ba-c ba-before">~125 screens (105,879 px) of scroll</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>&le;10 screens</b><span class="ba-sub">Value-first ordering</span></div>
+      <div class="bacol">
+        <div class="bacol-h"><span>03</span> Solution</div>
+        <div class="bapair">
+          <div class="baph"><span class="tag">Before</span><img src="../assets/deck/before/solution.png" alt="Current hurix.com solution page"></div>
+          <span class="baarr">&rarr;</span>
+          <div class="baph"><span class="tag aft">After</span><img src="../assets/deck/slices/front-sol.png" alt="Redesigned solution page"></div>
+        </div>
+        <div class="bacap">A service list becomes an outcome claim, an inline proof stat, and a graded ask. <i>Social proof, goal-gradient.</i></div>
       </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Value proposition<small>5-second test</small></div>
-        <div class="ba-c ba-before">Never stated, slogan H1 and jargon diagram</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>Viewport one</b><span class="ba-sub">&le;12 plain words</span></div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Conversion path<small>Goal-gradient, commitment ladder</small></div>
-        <div class="ba-c ba-before">1 CTA, "Book a FREE Call", for every visitor</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>3-rung ladder</b><span class="ba-sub">Learn, evaluate, talk</span></div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Lead form<small>Zeigarnik, Fitts's Law</small></div>
-        <div class="ba-c ba-before">~14 screens deep, every field at once</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>1-tap bottom sheet</b><span class="ba-sub">3 steps of 3 fields</span></div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Type system<small>Visual consistency</small></div>
-        <div class="ba-c ba-before">3 families (Montserrat, Roboto, Work Sans)</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>1 family</b><span class="ba-sub">Poppins in 4 weights</span></div>
-      </div>
-      <div class="ba-row">
-        <div class="ba-c ba-metric">Proof placement<small>Serial position, social proof</small></div>
-        <div class="ba-c ba-before">Client logos and case numbers ~100 screens deep</div>
-        <div class="ba-c ba-arrow">&rarr;</div>
-        <div class="ba-c ba-after"><b>Marks + 45.2% stat</b><span class="ba-sub">By viewport three</span></div>
+      <div class="bacol">
+        <div class="bacol-h"><span>04</span> Lead gen</div>
+        <div class="bapair">
+          <div class="baph"><span class="tag">Before</span><img src="../assets/deck/before/lead.png" alt="Current hurix.com contact page"></div>
+          <span class="baarr">&rarr;</span>
+          <div class="baph"><span class="tag aft">After</span><img src="../assets/deck/slices/front-lead.png" alt="Redesigned lead-gen sheet"></div>
+        </div>
+        <div class="bacap">A ~14-screen contact page with every field at once becomes a 1-tap, 3-step demo sheet. <i>Zeigarnik, peak-end.</i></div>
       </div>
     </div>
-    <div class="ba-why"><b>Why every row moves the same direction:</b> fewer, goal-named choices (Hick's, Jakob's), depth revealed on demand (Miller's, Tesler's), a claim &rarr; evidence &rarr; ask order (serial position, social proof), and defect-free craft (aesthetic-usability). Complexity moved into the system, not onto the visitor.</div>
+    <div class="bastrip">
+      <div><b>84 <i>&rarr; 5</i></b> goal doors</div>
+      <div><b>~125 <i>&rarr; 10</i></b> screens of homepage</div>
+      <div><b>1 <i>&rarr; 3</i></b> conversion rungs</div>
+      <div><b>~14 <i>&rarr; 1</i></b> taps to the demo</div>
+      <div><b>3 <i>&rarr; 1</i></b> type families</div>
+    </div>
     <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">10</span></div>
   </div>
 </div>
