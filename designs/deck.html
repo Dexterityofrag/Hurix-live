@@ -6,7 +6,16 @@
 <link rel="stylesheet" href="tokens.css">
 <style>
 :root { --pw:1440px; --ph:810px; }
-body { background:#fff; }
+body {
+  background:#fff;
+  /* Deck-scoped soft shadows. The default tokens.css shadows have a tight
+     inner layer that reads as a semi-transparent dark border in print;
+     these single-layer, low-alpha shadows render as a gentle soft shadow.
+     Scoped here so the live mobile screens keep their original depth. */
+  --sh-1: 0 2px 12px rgba(4,31,54,.05);
+  --sh-2: 0 10px 30px rgba(4,31,54,.06);
+  --sh-3: 0 20px 55px rgba(4,31,54,.07);
+}
 .page { width:var(--pw); height:var(--ph); position:relative; overflow:hidden; background:var(--paper); page-break-after:always; break-after:page; }
 .pi { position:absolute; inset:0; padding:52px 64px; }
 
@@ -106,6 +115,21 @@ body { background:#fff; }
 .kpi { flex:1; background:var(--tint); border-radius:11px; padding:12px 14px; }
 .kpi b { display:block; font-size:11.5px; font-weight:600; color:var(--ink); line-height:1.35; }
 .kpi span { display:block; font-size:10px; color:var(--slate); margin-top:4px; line-height:1.45; }
+
+/* before / after comparison */
+.ba { margin-top:22px; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--sh-1); }
+.ba-row { display:grid; grid-template-columns:1.15fr 1.15fr 0.34fr 1.5fr; align-items:stretch; }
+.ba-row + .ba-row { border-top:1px solid var(--line); }
+.ba-head .ba-c { font-size:10px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--mist); background:var(--tint); padding:11px 22px; }
+.ba-c { padding:13px 22px; font-size:12.5px; line-height:1.4; display:flex; flex-direction:column; justify-content:center; }
+.ba-metric { font-weight:600; color:var(--ink); }
+.ba-metric small { display:block; font-weight:400; font-size:10px; color:var(--mist); margin-top:2px; letter-spacing:0; text-transform:none; }
+.ba-before { color:var(--slate); }
+.ba-arrow { align-items:center; color:var(--blue); font-size:15px; }
+.ba-after b { color:var(--blue); font-weight:600; font-size:13px; }
+.ba-sub { font-weight:400; color:var(--slate); margin-top:3px; font-size:11.5px; }
+.ba-why { margin-top:18px; background:var(--blue-tint); border-radius:12px; padding:14px 20px; font-size:11.5px; line-height:1.55; color:var(--slate); }
+.ba-why b { color:var(--ink); font-weight:600; }
 </style>
 </head>
 <body>
@@ -123,6 +147,7 @@ body { background:#fff; }
       <span><b>Candidate</b>Anurag Adhikari</span>
       <span><b>Date</b>July 2026</span>
       <span><b>Deliverables</b>Flow, 4 hi-fi mobile screens, strategy</span>
+      <span><b>Live prototype</b><a href="https://hurix.netlify.app" style="color:var(--blue);font-weight:600;text-decoration:none;">hurix.netlify.app</a></span>
     </div>
     <div class="jr">
       <span class="jc"><i>01</i>Discover</span>
@@ -329,7 +354,68 @@ body { background:#fff; }
   </div>
 </div>
 
-<!-- P10 outcomes -->
+<!-- P10 before / after -->
+<div class="page">
+  <div class="pi">
+    <div class="k">The redesign, measured</div>
+    <div class="t" style="font-size:28px;">Before and after</div>
+    <div class="sub">The same content and brand, re-expressed. Every number below is a defect removed, and every removal traces to a named principle.</div>
+    <div class="ba">
+      <div class="ba-row ba-head">
+        <div class="ba-c">Metric</div>
+        <div class="ba-c">Hurix.com today</div>
+        <div class="ba-c"></div>
+        <div class="ba-c">Redesign</div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Header navigation<small>Hick's Law, Jakob's Law</small></div>
+        <div class="ba-c ba-before">84 links across 7 org-chart categories</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>5 goal doors</b><span class="ba-sub">&le;30 links, progressive disclosure</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Mobile homepage length<small>Cognitive load, aesthetic-usability</small></div>
+        <div class="ba-c ba-before">~125 screens (105,879 px) of scroll</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>&le;10 screens</b><span class="ba-sub">Value-first ordering</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Value proposition<small>5-second test</small></div>
+        <div class="ba-c ba-before">Never stated, slogan H1 and jargon diagram</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>Viewport one</b><span class="ba-sub">&le;12 plain words</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Conversion path<small>Goal-gradient, commitment ladder</small></div>
+        <div class="ba-c ba-before">1 CTA, "Book a FREE Call", for every visitor</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>3-rung ladder</b><span class="ba-sub">Learn, evaluate, talk</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Lead form<small>Zeigarnik, Fitts's Law</small></div>
+        <div class="ba-c ba-before">~14 screens deep, every field at once</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>1-tap bottom sheet</b><span class="ba-sub">3 steps of 3 fields</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Type system<small>Visual consistency</small></div>
+        <div class="ba-c ba-before">3 families (Montserrat, Roboto, Work Sans)</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>1 family</b><span class="ba-sub">Poppins in 4 weights</span></div>
+      </div>
+      <div class="ba-row">
+        <div class="ba-c ba-metric">Proof placement<small>Serial position, social proof</small></div>
+        <div class="ba-c ba-before">Client logos and case numbers ~100 screens deep</div>
+        <div class="ba-c ba-arrow">&rarr;</div>
+        <div class="ba-c ba-after"><b>Marks + 45.2% stat</b><span class="ba-sub">By viewport three</span></div>
+      </div>
+    </div>
+    <div class="ba-why"><b>Why every row moves the same direction:</b> fewer, goal-named choices (Hick's, Jakob's), depth revealed on demand (Miller's, Tesler's), a claim &rarr; evidence &rarr; ask order (serial position, social proof), and defect-free craft (aesthetic-usability). Complexity moved into the system, not onto the visitor.</div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari</span><span class="pn">10</span></div>
+  </div>
+</div>
+
+<!-- P11 outcomes -->
 <div class="page">
   <div class="pi">
     <div class="k">Strategy, how this moves the four objectives</div>
@@ -364,7 +450,7 @@ body { background:#fff; }
         </div>
       </div>
     </div>
-    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari, Figma working file accompanies this PDF</span><span class="pn">10</span></div>
+    <div class="run"><span><b>Hurix website redesign</b>, UX design test, Anurag Adhikari, Figma working file accompanies this PDF</span><span class="pn">11</span></div>
   </div>
 </div>
 </body>

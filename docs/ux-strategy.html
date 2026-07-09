@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<title>UX Strategy</title><style>
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-i400.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block;}
+:root{--blue:#1A9CD8;--blue-press:#147EB4;--blue-tint:#E8F4FB;--navy:#002F5D;--ink:#0E1B26;--slate:#55636E;--mist:#8896A1;--line:#E7EDF2;--line-2:#DCE5EC;--paper:#FAFCFD;--surface:#FFFFFF;--tint:#EFF4F8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:16px 4px 40px;}
+.doc-head{border-bottom:2px solid var(--line-2);padding-bottom:22px;margin-bottom:30px;}
+.doc-head .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.doc-head .brand img{height:34px;}
+.doc-head .ey{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+.doc-head h1{font-size:30px;font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin-top:8px;color:var(--ink);}
+.doc-head .meta{margin-top:14px;font-size:12.5px;color:var(--mist);font-weight:500;}
+h2{font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin:30px 0 12px;padding-left:14px;border-left:3px solid var(--blue);line-height:1.3;}
+h3{font-size:14.5px;font-weight:600;color:var(--ink);margin:20px 0 8px;}
+p{font-size:13px;color:var(--slate);margin:10px 0;line-height:1.65;}
+strong{color:var(--ink);font-weight:600;}
+em{font-style:italic;color:var(--blue-press);font-weight:500;}
+ul,ol{margin:10px 0 10px 4px;padding-left:20px;}
+li{font-size:13px;color:var(--slate);margin:7px 0;line-height:1.6;}
+li strong{color:var(--ink);}
+li::marker{color:var(--blue);}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0;}
+table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;}
+thead th{background:var(--tint);color:var(--mist);text-transform:uppercase;font-size:10.5px;letter-spacing:.08em;font-weight:600;text-align:left;padding:11px 14px;}
+tbody td{padding:11px 14px;border-top:1px solid var(--line);color:var(--slate);vertical-align:top;}
+tbody td:first-child{color:var(--ink);font-weight:600;}
+tbody tr td:last-child{color:var(--blue-press);font-weight:500;}
+blockquote{background:var(--blue-tint);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:12.5px;color:var(--slate);}
+h2:first-of-type{margin-top:8px;}
+@media print{ h2,h3{break-after:avoid;} table,blockquote,li{break-inside:avoid;} .doc-head{break-after:avoid;} }
+</style></head>
+<body><div class="wrap">
+<div class="doc-head">
+  <div class="brand"><img src="../assets/hurix-logo-25.png" alt="hurix digital"></div>
+  <div class="ey">Hurix.com redesign Â· UX design test</div>
+  <h1>UX Strategy</h1>
+  <div class="meta">Anurag Adhikari Â· July 2026 Â· hurix.com redesign</div>
+</div>
+<h2>1 · Diagnosis</h2>
+<p>Hurix&#39;s problem is not a lack of content, it is <strong>unstructured abundance</strong>. The site holds genuine proof (1,200+ clients, 25 years, quantified case studies, 11 ROI calculators, 3 products) but presents all of it, everywhere, at once:</p>
+<ul>
+<li><strong>The IA mirrors the org chart, not the visitor&#39;s goal.</strong> 84 header links across 7 internally-named categories force users to already know Hurix&#39;s structure to find anything (violates Hick&#39;s Law, decision time grows with choices; and recognition-over-recall).</li>
+<li><strong>The value proposition is never stated.</strong> The H1 is a slogan; the hero diagram uses internal jargon (&quot;TTT Services&quot;). A CLO, an IT head, and a content manager all land on the same undifferentiated wall.</li>
+<li><strong>One CTA fits nobody.</strong> &quot;Book a FREE Call&quot; is the only next step at every intent level, researchers get no low-commitment path, so they leave; the funnel has one rung.</li>
+<li><strong>Quality defects tax credibility.</strong> A ~125-screen mobile homepage, content after the footer, overlapping text, and a nav typo make the &quot;digital experience&quot; promise self-refuting (aesthetic-usability effect in reverse).</li>
+</ul>
+<h2>2 · Principles guiding the redesign</h2>
+<ol>
+<li><strong>Route by intent, not by department.</strong> Users arrive with a goal (&quot;train my workforce&quot;, &quot;make content accessible&quot;, &quot;modernize our platform&quot;), the IA, the AI layer, and the nav all sort by that goal first. <em>(Jakob&#39;s Law: match mental models; Hick&#39;s Law: fewer, meaningfully different choices.)</em></li>
+<li><strong>Progressive disclosure everywhere.</strong> Show 5 things well, reveal 35 on demand, in the mega menu (category → sub-services), the homepage (clusters → detail pages), and the form (3 steps × 3 fields). <em>(Miller&#39;s Law; Tesler&#39;s Law, complexity moves into the system, not the user.)</em></li>
+<li><strong>Say it, then prove it, then ask.</strong> Every page follows claim → evidence → graded action, so trust accrues before commitment is requested. <em>(Cialdini social proof/authority; serial-position effect, proof early, CTA last where recency helps.)</em></li>
+<li><strong>A conversion ladder, not a cliff.</strong> Three intent grades on every page: <em>learn</em> (case study, guide), <em>evaluate</em> (calculator, free audit), <em>talk</em> (demo/call). <em>(Goal-gradient effect: visible progress toward value; commitment-consistency.)</em></li>
+<li><strong>The AI layer absorbs complexity.</strong> &quot;Tell us what you need&quot; turns 35 services into one input. It answers in under a second with a routed suggestion, never a dead end, always a human fallback. <em>(Tesler&#39;s Law; Doherty threshold &lt;400 ms; Paradox of the Active User, people act, they don&#39;t study sitemaps.)</em></li>
+<li><strong>Defect-free is a feature.</strong> WCAG AA contrast, one type family, consistent spacing rhythm, for a company that sells accessibility and digital quality, craft <em>is</em> positioning. <em>(Aesthetic-usability effect, working forward this time.)</em></li>
+</ol>
+<h2>3 · The redesigned system</h2>
+<h3>Information architecture (84 links → 5 goal doors)</h3>
+<ul>
+<li><strong>Solutions</strong>, 4 goal clusters replacing 7 org-chart categories:<ul>
+<li><em>Train &amp; upskill people</em> (workforce learning, custom content, localization, simulations)</li>
+<li><em>Create &amp; transform content</em> (publishing, pre-press, conversion, accessibility)</li>
+<li><em>Teach &amp; enroll students</em> (K-12, higher ed, enrollment, faculty support)</li>
+<li><em>Build with data &amp; AI</em> (AI data services, analytics, cloud, bespoke engineering)</li>
+</ul>
+</li>
+<li><strong>Products</strong>, Dictera, Equalsense, Illuminate, each with a one-line value prop</li>
+<li><strong>Industries</strong>, education, publishing, BFSI, healthcare/med-device, energy, FMCG</li>
+<li><strong>Resources</strong>, case studies, calculators &amp; free tools (promoted!), insights</li>
+<li><strong>About</strong>, company, awards, partnerships, careers</li>
+<li>Persistent: search, and the graded CTA (&quot;Explore solutions&quot; for new visitors → &quot;Book a demo&quot; once intent signals exist).</li>
+</ul>
+<h3>Navigation (mobile)</h3>
+<p>Bottom-anchored thumb-reach menu (Fitts&#39;s Law) opening a full-screen sheet: goal clusters as accordions (progressive disclosure), persona shortcuts (&quot;I lead L&amp;D&quot;, &quot;I run IT&quot;, &quot;I manage content&quot;), search-first for returning users, one featured case study slot (Von Restorff isolation, exactly one highlighted item).</p>
+<h3>Homepage</h3>
+<p>First viewport = 12-word value statement + AI router + one proof line. Then: persona doors → solution clusters (4, not 8) → quantified case-study band → product strip → trust wall (logos, awards, certifications) → graded footer CTA. Total ≤ 10 screens.</p>
+<h3>Conversational layer, &quot;Find your solution&quot;</h3>
+<p>Chip-assisted prompt (role · industry · goal) with free-text fallback; returns a routed suggestion card (solution page + relevant case study + relevant calculator) plus a &quot;talk to a human&quot; escape hatch. Chips make the first interaction zero-typing (recognition over recall) and generate personalization signals the brief asks for.</p>
+<h3>Solution page (Workforce Learning)</h3>
+<p>Outcome-first H1 (&quot;Cut time-to-competence for a 40,000-person workforce&quot;), proof stat in the hero, services as scannable cards, 3-step &quot;how we work&quot;, quantified case study inline, related product (Dictera) cross-sell, inline lead magnet (L&amp;D maturity calculator), sticky bottom CTA bar with the intent ladder.</p>
+<h3>Lead generation</h3>
+<p>&quot;Book a demo&quot; is a <strong>bottom sheet, one tap from anywhere</strong>, not a buried page. Three steps, three fields each (need → context → contact), progress shown (Zeigarnik: opened loops get closed; goal-gradient: acceleration near completion), slot-picker instead of &quot;we&#39;ll call you&quot;, trust microcopy at the point of hesitation, and a peak-end confirmation state with the calendar file and a relevant case study.</p>
+<h2>4 · How this improves the brief&#39;s four outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Immediate comprehension</td>
+<td>12-word H1, plain-language clusters, jargon removed; 5-second test passes in viewport 1</td>
+</tr>
+<tr>
+<td>Frictionless navigation</td>
+<td>5 doors + AI router + persona shortcuts; any solution ≤ 2 taps; Hick&#39;s/Fitts&#39;s applied</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>claim→evidence→ask page grammar; quantified case band; visible craft (AA contrast, one type family)</td>
+</tr>
+<tr>
+<td>Lead generation</td>
+<td>3-rung ladder on every page; calculators surfaced in context; 1-tap demo sheet; multi-step form ≈ higher completion</td>
+</tr>
+</tbody></table>
+<h2>5 · Key assumptions</h2>
+<ol>
+<li>Commercial priority = workforce learning &amp; higher-ed content deals (inferred from homepage emphasis and case-study mix); IA weights these paths.</li>
+<li>The AI router can be served by existing site search + a routing model; designs show the contract (input → suggestion card), not the backend.</li>
+<li>Traffic is meaningfully mobile (education/L&amp;D buyers research on phones); the brief&#39;s mobile-first requirement matches analytics reality.</li>
+<li>Brand equity lives in the wordmark, the blue, and the @25 mark, all preserved unchanged; the redesign re-expresses the system around them.</li>
+<li>Current content inventory (case studies, calculators, products) is accurate and maintained; no new content creation is required for launch.</li>
+</ol>
+
+</div></body></html>

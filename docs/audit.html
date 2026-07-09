@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<title>Experience Audit</title><style>
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block;}
+@font-face{font-family:'Poppins';src:url('../assets/fonts/poppins-i400.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block;}
+:root{--blue:#1A9CD8;--blue-press:#147EB4;--blue-tint:#E8F4FB;--navy:#002F5D;--ink:#0E1B26;--slate:#55636E;--mist:#8896A1;--line:#E7EDF2;--line-2:#DCE5EC;--paper:#FAFCFD;--surface:#FFFFFF;--tint:#EFF4F8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:16px 4px 40px;}
+.doc-head{border-bottom:2px solid var(--line-2);padding-bottom:22px;margin-bottom:30px;}
+.doc-head .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.doc-head .brand img{height:34px;}
+.doc-head .ey{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+.doc-head h1{font-size:30px;font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin-top:8px;color:var(--ink);}
+.doc-head .meta{margin-top:14px;font-size:12.5px;color:var(--mist);font-weight:500;}
+h2{font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--ink);margin:30px 0 12px;padding-left:14px;border-left:3px solid var(--blue);line-height:1.3;}
+h3{font-size:14.5px;font-weight:600;color:var(--ink);margin:20px 0 8px;}
+p{font-size:13px;color:var(--slate);margin:10px 0;line-height:1.65;}
+strong{color:var(--ink);font-weight:600;}
+em{font-style:italic;color:var(--blue-press);font-weight:500;}
+ul,ol{margin:10px 0 10px 4px;padding-left:20px;}
+li{font-size:13px;color:var(--slate);margin:7px 0;line-height:1.6;}
+li strong{color:var(--ink);}
+li::marker{color:var(--blue);}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0;}
+table{width:100%;border-collapse:collapse;margin:16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12.5px;}
+thead th{background:var(--tint);color:var(--mist);text-transform:uppercase;font-size:10.5px;letter-spacing:.08em;font-weight:600;text-align:left;padding:11px 14px;}
+tbody td{padding:11px 14px;border-top:1px solid var(--line);color:var(--slate);vertical-align:top;}
+tbody td:first-child{color:var(--ink);font-weight:600;}
+tbody tr td:last-child{color:var(--blue-press);font-weight:500;}
+blockquote{background:var(--blue-tint);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:12.5px;color:var(--slate);}
+h2:first-of-type{margin-top:8px;}
+@media print{ h2,h3{break-after:avoid;} table,blockquote,li{break-inside:avoid;} .doc-head{break-after:avoid;} }
+</style></head>
+<body><div class="wrap">
+<div class="doc-head">
+  <div class="brand"><img src="../assets/hurix-logo-25.png" alt="hurix digital"></div>
+  <div class="ey">Hurix.com redesign Â· UX design test</div>
+  <h1>Experience Audit</h1>
+  <div class="meta">Anurag Adhikari Â· July 2026 Â· desktop 1440px + iPhone 13 emulation</div>
+</div>
+<h2>What works</h2>
+<ol>
+<li><strong>Real, differentiated proof exists.</strong> 1,200+ clients (Macmillan Education, Zanichelli, Emeritus, Baker College, Trafigura), 25 years in business, named case studies with hard numbers (&quot;reduces turnover by 45.2%&quot;), industry awards. The raw trust material is strong, it&#39;s just buried.</li>
+<li><strong>Genuinely useful mid-funnel tools.</strong> Eleven ROI calculators (training completion rate, employee turnover cost, L&amp;D maturity index…), a free accessibility audit, a color-contrast checker. These are excellent intent-capture assets, hidden in a flat &quot;Resources&quot; dropdown.</li>
+<li><strong>Three real products</strong> (Dictera – AI assessment authoring, Equalsense – accessibility, Illuminate) that could anchor a &quot;products&quot; story; today they&#39;re one line in a menu.</li>
+<li><strong>Recognizable brand mark.</strong> The hurix digital wordmark (grey + blue) and the @25 gradient mark are distinctive and worth preserving unchanged.</li>
+<li><strong>Accessibility is a service line</strong>, the company sells WCAG compliance, so an accessible redesign is also a brand-credibility statement.</li>
+</ol>
+<h2>What doesn&#39;t work</h2>
+<h3>1. Navigation &amp; information architecture</h3>
+<ul>
+<li><strong>84 anchor links inside the header.</strong> Solutions mega menu alone: 7 categories × 3–7 sub-services (35+ items), organized by internal org structure (AI Data / Cloud / Higher Ed / K-12 / Publishing / Technology / Workforce Learning), not by user goal. <em>Violates Hick&#39;s Law (choice overload) and Miller&#39;s capacity limits; produces &quot;where do I even look?&quot; paralysis.</em></li>
+<li><strong>Taxonomy errors that erode trust:</strong> &quot;Faculty Suppoprt&quot; (typo, live in the mega menu), URLs mixing <code>/publishing-services/</code> and <code>/publishing-solutions/</code>, &quot;Who we serve&quot; listing exactly 4 industries while the footer lists different ones.</li>
+<li><strong>No mobile-appropriate nav pattern</strong>, the mega menu collapses into an endless accordion; no search on mobile; no role- or goal-based shortcut.</li>
+</ul>
+<h3>2. Content clarity &amp; comprehension</h3>
+<ul>
+<li><strong>H1 fails the five-second test:</strong> &quot;Crafting Digital Experiences That Think and Thrive&quot; could belong to any agency. Nowhere above the fold does it say <em>digital learning, content transformation, and AI platforms for education and enterprise.</em></li>
+<li><strong>The hero &quot;Ecosystem&quot; diagram speaks internal jargon</strong>, &quot;TTT Services&quot;, &quot;Platform Services&quot;, &quot;Content Technologies &amp; AI&quot;, labels no first-time visitor can decode.</li>
+<li><strong>The mobile homepage is 105,879 px tall (~125 screens).</strong> Every service, sub-service, award, industry, and blog post is stacked on one page. Desktop: ~20,000 px.</li>
+<li><strong>Broken semantic hierarchy:</strong> H4s precede H3s; ~50 headings on one page; content (a &quot;Get in touch&quot; block and a &quot;Degree demand&quot; promo) renders <em>after</em> the footer and copyright line, a structural/QA failure visible to users.</li>
+<li><strong>Three font families load simultaneously</strong> (Montserrat, Roboto, Work Sans) plus icon fonts, no typographic system.</li>
+</ul>
+<h3>3. Conversion design</h3>
+<ul>
+<li><strong>One CTA for every intent:</strong> &quot;Book a FREE Call&quot; is the header button, the hero button, and the section button, there is no low-commitment path for a researcher who isn&#39;t ready to talk to sales. <em>No conversion ladder; every visitor is treated as bottom-of-funnel.</em></li>
+<li><strong>The contact page works against itself:</strong> ~18,000 px (~21 screens) on mobile; hero headline overlaps body text (visible rendering bug); four office address cards appear <em>before</em> the form. The lead form itself asks for everything at once.</li>
+<li><strong>Lead magnets exist but never surface in context</strong>, case studies and calculators live only under Resources, never beside the relevant solution.</li>
+</ul>
+<h3>4. Trust &amp; presentation quality</h3>
+<ul>
+<li>Client logos appear once, low-contrast, in a carousel; awards are a wall of identical badges ~100 screens deep.</li>
+<li>Case-study numbers (the strongest asset) are pushed below every service description.</li>
+<li>Rendering bugs (post-footer content, overlapping text, lazy-load blanks) directly undercut the &quot;digital experiences that think and thrive&quot; promise. <em>Aesthetic-usability works in reverse: visible defects lower perceived competence of everything else.</em></li>
+</ul>
+<h2>Baseline metrics (for before/after comparison)</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Current</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Header links</td>
+<td>84</td>
+<td>≤ 30 (5 top-level, progressive disclosure)</td>
+</tr>
+<tr>
+<td>Mobile homepage height</td>
+<td>~105,900 px (~125 screens)</td>
+<td>≤ 9,000 px (~10 screens)</td>
+</tr>
+<tr>
+<td>Top-level nav choices</td>
+<td>7 + search</td>
+<td>5 + search + 1 CTA</td>
+</tr>
+<tr>
+<td>Time to value proposition</td>
+<td>never stated explicitly</td>
+<td>first viewport, ≤ 12 words</td>
+</tr>
+<tr>
+<td>CTA types</td>
+<td>1 (call booking)</td>
+<td>3-step ladder (learn → evaluate → talk)</td>
+</tr>
+<tr>
+<td>Fonts loaded</td>
+<td>3 families</td>
+<td>1 family (Poppins), 4 weights</td>
+</tr>
+<tr>
+<td>Contact form position (mobile)</td>
+<td>~14 screens deep</td>
+<td>1 tap from anywhere (bottom sheet)</td>
+</tr>
+</tbody></table>
+
+</div></body></html>
