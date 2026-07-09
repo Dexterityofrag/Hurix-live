@@ -84,6 +84,49 @@ button, input, textarea, select { font-family: var(--font); }
   font-family: var(--font);
 }
 
+/* ============================================================
+   FORCE MOBILE MODE
+   On desktop/tablet the artboard is presented inside a phone
+   frame so the app always reads as a mobile device, never a
+   stretched desktop page. On real phones it fills the screen.
+   ============================================================ */
+
+/* Desktop + tablet: render the screen inside a phone device frame */
+@media (min-width: 480px) {
+  body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 28px 16px;
+  }
+  .screen {
+    margin: 0;
+    flex: none;
+    /* iPhone 14/15 logical resolution: 390 x 844 (aspect ratio ~19.5:9) */
+    width: 390px;
+    height: 844px;
+    border: 12px solid #0E1B26;
+    border-radius: 52px;
+    box-shadow: 0 30px 80px rgba(4,31,54,.35), 0 8px 24px rgba(4,31,54,.18);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+}
+
+/* Real phones: let the artboard fill the viewport edge-to-edge */
+@media (max-width: 479px) {
+  body { background: var(--paper); }
+  .screen {
+    width: 100%;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
 /* ---------- iOS status bar ---------- */
 .statusbar {
   height: 44px; display:flex; align-items:center; justify-content:space-between;
